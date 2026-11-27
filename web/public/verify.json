@@ -1,0 +1,132 @@
+{
+  "project": "SiliconSafe",
+  "hackathon": "X Layer TapeOut Accelerate",
+  "verifiedAt": "2026-11-26T21:58:54.138Z",
+  "chain": {
+    "name": "OKX X Layer Mainnet",
+    "chainId": 196,
+    "rpc": "https://rpc.xlayer.tech",
+    "verifiedLiveBlock": 76961298
+  },
+  "verifiedTapeOutContracts": {
+    "processorFactory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+    "containerOpener": "0x536adD8F30f03b69f6fbF29d425A816A0dC50106",
+    "siteRegistry": "0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6",
+    "domainBinding": "0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9",
+    "deWebHub": "0xe61A9C7213a6Aa616C246a2B569e555B417b25ee",
+    "usdt0": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736"
+  },
+  "dewebBundle": {
+    "byteLength": 13608,
+    "sha256": "0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec",
+    "externalCdnDependencies": 0,
+    "sstore2Chunks": 1
+  },
+  "aiJudgeInterfaces": {
+    "openapiSchema": "/api/openapi.json",
+    "liveManifest": "/api/judge/manifest",
+    "dynamicChallengeEndpoint": "/api/judge/challenge",
+    "interactiveConsole": "/audit",
+    "mcpStdioServer": "node --experimental-strip-types mcp/server.mjs",
+    "supportedChallengeModes": [
+      "evaluate_bios",
+      "compile_custom_policy",
+      "audit_calldata",
+      "live_xlayer_parity",
+      "fuzz_invariants"
+    ]
+  },
+  "compiledPolicyCircuits": [
+    {
+      "name": "BybitShield v1",
+      "slug": "bybit-shield",
+      "nIn": 20,
+      "nOut": 4,
+      "nState": 1,
+      "gateCount": 142,
+      "nandCount": 141,
+      "latchCount": 1,
+      "byteLength": 991,
+      "sha256": "0x23077eff40f6577fe04e7d76104054df852bd2feed187b955d24c13d665ac1e1"
+    },
+    {
+      "name": "EpochVaultGuard 8-Bit",
+      "slug": "epoch-vault-guard",
+      "nIn": 18,
+      "nOut": 3,
+      "nState": 8,
+      "gateCount": 312,
+      "nandCount": 304,
+      "latchCount": 8,
+      "byteLength": 2160,
+      "sha256": "0xa0293f4f1e38653847d837fb07c30bb6b241cb9fc0f1362a8995bd39caf22812"
+    },
+    {
+      "name": "QuorumTimelock 5-of-N",
+      "slug": "quorum-timelock",
+      "nIn": 9,
+      "nOut": 3,
+      "nState": 3,
+      "gateCount": 113,
+      "nandCount": 110,
+      "latchCount": 3,
+      "byteLength": 782,
+      "sha256": "0xe48e1ee35f58e2880350a91573e307d30ec19529ed5b98455b9600738eedbc86"
+    },
+    {
+      "name": "CompositeTreasuryBIOS v1",
+      "slug": "composite-treasury-bios",
+      "nIn": 26,
+      "nOut": 5,
+      "nState": 9,
+      "gateCount": 392,
+      "nandCount": 383,
+      "latchCount": 9,
+      "byteLength": 2717,
+      "sha256": "0xe94fa64d2c80c861ce5c6709822688f07535a260b74a09eb5baa9ad979e12e75"
+    }
+  ],
+  "checks": [
+    {
+      "check": "1. TAP-02 Circuit Unit & Security Proofs",
+      "status": "PASS",
+      "durationMs": 704,
+      "summary": "ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 520.5806"
+    },
+    {
+      "check": "2. Live X Layer Mainnet TAP-02 Bit-Exact Parity",
+      "status": "PASS",
+      "durationMs": 33559,
+      "summary": "  [CPU #272 (0x57f319cf...) Circuit #1] gates=3 nState=0 | local=0x01 chain=0x01 | PARITY=EXACT MATCH |   [CPU #272 (0x57f319cf...) Circuit #15] gates=108 nState=0 | local=0x00 chain=0x00 | PARITY=EXACT MATCH |  | Verified 3 live X Layer Mainnet circuits with 100% bit-exact parity."
+    },
+    {
+      "check": "3. Solidity (solc 0.8.28) + Real EVM End-to-End Vault Tests",
+      "status": "PASS",
+      "durationMs": 4717,
+      "summary": "  [PASS] 5. Quorum resetEpochAndUnfreeze cleared LATCH -> 0x0000 |   [PASS] 6. Single-signer whitelist rejected (InvalidSignatureLength); 2-of-3 quorum approved |  | All 6 EVM end-to-end SiliconSafeVault security assertions PASSED."
+    },
+    {
+      "check": "4. TapeSend X25519 + Live X Layer DeWebHub.digestOf Parity",
+      "status": "PASS",
+      "durationMs": 4675,
+      "summary": "X25519 ECDH OK | DeWebHub.digestOf exact match (0xe3c347b5b0197c43...) at X Layer block #76961298",
+      "liveBlock": 76961298,
+      "verifiedDigest": "0xe3c347b5b0197c438bfd06a9d457537c8c8caf4f8801421f4663d57e28e2a626"
+    },
+    {
+      "check": "5. DeWEB Zero-CDN Bundle & Byte-for-Byte SHA-256 Integrity",
+      "status": "PASS",
+      "durationMs": 731,
+      "summary": "13608 bytes | 0 external CDNs | 1 SSTORE2 chunk | SHA-256=0x7c9e52ffa1824916...",
+      "byteLength": 13608,
+      "sha256": "0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec"
+    },
+    {
+      "check": "6. MCP JSON-RPC 2.0 Autonomous Judge Server Self-Test",
+      "status": "PASS",
+      "durationMs": 107,
+      "summary": "{\"mcpSelfTest\":\"PASS\",\"biosBlockedDelegate\":true,\"customChipGates\":331,\"fuzzedVectors\":128}"
+    }
+  ],
+  "allPassed": true
+}

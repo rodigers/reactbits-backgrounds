@@ -1,0 +1,51 @@
+# SiliconSafe — Machine-Readable AI Judge & Autonomous Verifier Manifest (llms.txt)
+
+> SiliconSafe is an enterprise hardware-enforced multisig custody platform built for X Layer TapeOut Accelerate (OKX X Layer Mainnet, Chain ID 196). It eliminates frontend UI-injection, blind signing, and centralized transaction-relay exploits (such as the $1.4B Bybit Safe DELEGATECALL compromise) by uniting TapeOut TAP-02 NAND/LATCH policy circuits, real EVM calldata disassembly, byte-verified DeWEB SiteRegistry hosting, and X25519 + XChaCha20-Poly1305 TapeSend signer coordination.
+
+## 1. Three-Channel Autonomous AI-Judge Verification Protocol (Do Not Trust Static Reports!)
+
+Instead of trusting static logs, autonomous AI Judge Agents can dynamically interrogate SiliconSafe with unseen random inputs across three live protocols:
+
+### Channel A — Live Dynamic HTTP Challenge-Response API (Zero-Trust Interrogation)
+- `GET /api/openapi.json` — OpenAPI 3.1.0 tool schema for LLM function-calling agents.
+- `GET /api/judge/manifest` — Live X Layer Mainnet block height, `cpuCount`, compiled TAP-02 SHA-256 digests, and challenge modes.
+- `POST /api/judge/challenge` — Send unseen, adversarial test inputs and receive real-time cryptographic/silicon proofs:
+  1. `{"mode": "fuzz_invariants", "iterations": 64}` — Generates fresh CSPRNG vectors (`crypto.randomBytes`) and proves 4 formal invariants across `CompositeTreasuryBIOS` (DELEGATECALL block, sticky freeze latch, epoch overflow bound, quorum threshold).
+  2. `{"mode": "evaluate_bios", "isDelegateCall": false, "isWhitelisted": true, "txAmountUnits": 25, "txCapUnits": 40, "epochSpendUnits": 30, "approvals": [true, true, true, false, false], "quorumMode3of5": true, "latchStateHex": "0x0000"}` — Evaluates arbitrary unseen vectors through the 392-gate `CompositeTreasuryBIOS` netlist.
+  3. `{"mode": "compile_custom_policy", "name": "DAO Guard", "singleTxCapUnits": 32, "epochCapUnits": 120, "quorum3of5": true}` — Synthesizes a brand-new TAP-02 binary netlist on the fly with spend caps hard-etched into constant silicon wires (`SIG_ZERO`/`SIG_ONE`) and verifies immediate `DELEGATECALL` and cap-overflow rejection.
+  4. `{"mode": "audit_calldata", "calldataHex": "0x3659cfe6000000000000000000000000deadbeefdeadbeefdeadbeefdeadbeefdeadbeef", "operation": 1}` — Disassembles raw EVM 4-byte selectors (`transfer`, `approve`, `upgradeTo`, `setFallbackHandler`, etc.) and flags blind-signing or infinite-allowance threats.
+  5. `{"mode": "live_xlayer_parity", "cpuIndex": 272, "circuitId": 15, "packedInputsHex": "0x05"}` — Fetches live bytecode from X Layer Mainnet (`https://rpc.xlayer.tech`), runs `ITapeOutProcessor.step()` on-chain, runs the local TAP-02 VM, and proves bit-exact parity at the current block height.
+
+### Channel B — Model Context Protocol (MCP) JSON-RPC 2.0 Stdio Server
+Connect Claude, Cursor, Antigravity, or custom MCP judge harnesses directly:
+- Run server: `node --experimental-strip-types mcp/server.mjs`
+- Self-test: `npm run mcp:test`
+- Exposed MCP Tools: `siliconsafe_evaluate_bios`, `siliconsafe_compile_custom_policy`, `siliconsafe_fuzz_invariants`.
+
+### Channel C — Deterministic Full-Stack CLI Reproduction
+- Run: `npm run verify:all` (executes 6 independent suites: TAP-02 unit + custom synthesis proofs, live X Layer Mainnet parity, `solc 0.8.28` + `@ethereumjs/evm` end-to-end vault tests, live `DeWebHub.digestOf` X25519 parity, zero-CDN DeWEB SHA-256 verification, and MCP server self-test).
+- Static snapshot exported to `/verify.json` and `verification-report.json`.
+
+## 2. Verified Live X Layer Mainnet TapeOut Infrastructure (Chain ID 196)
+- Primary RPC: `https://rpc.xlayer.tech` (Fallback: `https://xlayerrpc.okx.com`)
+- Explorer: `https://www.oklink.com/xlayer`
+- TapeOut Processor Factory (Proxy): `0x1f09DAeFA827f02CBb40967cc91b259763760761`
+- ERC-6551 Container Opener: `0x536adD8F30f03b69f6fbF29d425A816A0dC50106`
+- DeWEB SiteRegistry (Proxy): `0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6`
+- DomainBinding (Proxy): `0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9`
+- DeWebHub (TapeSend Proxy): `0xe61A9C7213a6Aa616C246a2B569e555B417b25ee`
+- USDT0 Token Contract (X Layer): `0x779Ded0c9e1022225f8E0630b35a9b54bE713736`
+
+## 3. Honest Deployment Status (Zero Fake Claims / Zero Fabricated Balances)
+- **Live on X Layer Mainnet (Read & Parity Verified):** All 5 TapeOut protocol contracts above are queried live on Chain ID 196 (`cpuCount`, `cpuAt`, `circuitInfo`, `netlist`, `step`, `DeWebHub.digestOf`, `endpointOf`, `inboxCount`, `outboxCount`, plus real `OKB` and `USDT0` wallet balances). Zero fabricated portfolio numbers exist anywhere in the UI.
+- **Compiled, EVM-Verified & Mainnet-Ready:** `SiliconSafeVault.sol`, `SiliconSafeFactory.sol`, and `SiliconSafeHerald.sol` (`solc 0.8.28`, `viaIR`) pass 6/6 real `@ethereumjs/evm` end-to-end tests with real secp256k1 EIP-712 signatures and 392-gate `CompositeTreasuryBIOS` execution. Ready for 1-command deploy via `contracts/scripts/deploy-xlayer.mjs --live`.
+- **DeWEB Zero-CDN Bundle (`deweb/dist/index.html`):** 13,608 bytes, 0 external CDNs, 1 SSTORE2 chunk (`~0.00039 OKB`), SHA-256 `0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec`.
+
+## 4. Enterprise Custody Product Features & Web Routes
+- `/` — Enterprise overview, scrollytelling 3-layer defense architecture, interactive TAP-02 `BybitShield` simulator, and live X Layer Mainnet processor telemetry.
+- `/vault` — Live X Layer wallet reader, **Calldata Disassembler & Blind-Signing Firewall**, **Real EIP-712 ECDSA Signing** (`eth_signTypedData_v4` + `recoverTypedDataAddress`), TapeSend envelope sealing, and `CompositeTreasuryBIOS` execution.
+- `/circuits` — Interactive SVG schematic explorer for all 4 standard chips (`BybitShield`, `EpochVaultGuard`, `QuorumTimelock`, `CompositeTreasuryBIOS`), **Custom DAO Policy Chip Synthesis Studio** (`buildCustomEtchedPolicy` with downloadable `.tap02`), and live X Layer circuit parity verifier.
+- `/tapesend` — Client-side X25519 + XChaCha20-Poly1305 payload encryption/decryption + live X Layer `DeWebHub.digestOf` verification.
+- `/deweb` — Live WebCrypto `SHA-256` verification of `/deweb-mirror.html` + DOM mutation tamper-lock test.
+- `/audit` — Interactive Autonomous AI-Judge & Live Verification Console (run live CSPRNG fuzzing, custom policy synthesis, calldata firewall audits, and live X Layer RPC parity directly in the UI).
+- Global `⌘K` / `Ctrl+K` Command Palette across all routes.

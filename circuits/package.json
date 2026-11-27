@@ -1,0 +1,10 @@
+{
+  "name": "@siliconsafe/circuits",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/tap02.test.ts",
+    "verify:mainnet": "node --experimental-strip-types scripts/verify-mainnet-parity.mjs"
+  }
+}

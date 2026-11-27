@@ -1,0 +1,20 @@
+{
+  "name": "siliconsafe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardware-enforced institutional multisig treasury on OKX X Layer powered by TapeOut TAP-02 circuits, DeWEB SiteRegistry, and TapeSend X25519.",
+  "scripts": {
+    "verify:all": "node --experimental-strip-types scripts/verify-all.mjs",
+    "test:circuits": "npm --prefix circuits test",
+    "verify:mainnet": "npm --prefix circuits run verify:mainnet",
+    "compile:contracts": "npm --prefix contracts run compile",
+    "test:evm": "npm --prefix contracts run test:evm",
+    "deploy:dry": "npm --prefix contracts run deploy:dry",
+    "build:deweb": "npm --prefix deweb run build && npm --prefix deweb run publish:dry",
+    "mcp:test": "node --experimental-strip-types mcp/server.mjs --self-test",
+    "mcp:serve": "node --experimental-strip-types mcp/server.mjs",
+    "build:web": "npm --prefix web run build",
+    "start:web": "npm --prefix web run start"
+  }
+}

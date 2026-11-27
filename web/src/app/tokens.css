@@ -1,0 +1,95 @@
+/* SiliconSafe Design Tokens — Direction A: Alpine Precision Studio (Light & Dark First-Class) */
+
+:root {
+  --font-display: 'Outfit';
+  --font-sans: 'Plus Jakarta Sans';
+  --font-mono: 'JetBrains Mono';
+
+  /* Light Ground & Surface Ramps */
+  --bg: #f6f8fa;
+  --bg-marketing: #f6f8fa;
+  --surface: #ffffff;
+  --surface-inset: #eef2f6;
+  --surface-hover: #e5ebf2;
+
+  /* Alpha Hairlines & Ink */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #525e70;
+
+  /* Aegean Emerald Signal */
+  --accent: #0d6e52;
+  --accent-hover: #095740;
+  --accent-soft: rgba(13, 110, 82, 0.09);
+  --accent-border: rgba(13, 110, 82, 0.25);
+
+  /* Semantic Status (Strictly Functional) */
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --danger-border: rgba(220, 38, 38, 0.26);
+
+  --amber: #a16207;
+  --amber-soft: rgba(161, 98, 7, 0.09);
+  --amber-border: rgba(161, 98, 7, 0.25);
+
+  /* Nav Glass & Elevation */
+  --nav-glass: rgba(255, 255, 255, 0.72);
+  --nav-glass-border: rgba(15, 23, 42, 0.08);
+  --nav-glass-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.07);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+  --shadow-elevated: 0 2px 4px rgba(15, 23, 42, 0.04), 0 18px 42px -12px rgba(15, 23, 42, 0.12);
+
+  /* Concentric Radii & Motion */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-tier: 18px;
+  --radius-stage: 20px;
+
+  --dur-1: 90ms;
+  --dur-2: 160ms;
+  --dur-3: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Schematic Dark Code Well */
+  --well-bg: #0d1117;
+  --well-surface: #161b22;
+  --well-border: #21262d;
+}
+
+html[data-theme='dark'],
+html.dark {
+  --bg: #0a0f16;
+  --bg-marketing: #0a0f16;
+  --surface: #111822;
+  --surface-inset: #0d131c;
+  --surface-hover: #182230;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --accent-border: rgba(52, 211, 153, 0.28);
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.28);
+
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.28);
+
+  --nav-glass: rgba(11, 15, 23, 0.78);
+  --nav-glass-border: rgba(255, 255, 255, 0.09);
+  --nav-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 28px -6px rgba(0, 0, 0, 0.5);
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 22px 50px -14px rgba(0, 0, 0, 0.7);
+}

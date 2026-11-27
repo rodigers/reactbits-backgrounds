@@ -1,0 +1,10 @@
+{
+  "name": "@siliconsafe/deweb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-deweb.mjs",
+    "publish:dry": "node publish-site.mjs --dry"
+  }
+}

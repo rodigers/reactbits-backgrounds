@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.design/
+*.log
+.env
+.env.*
+coverage/
+dist/
+contracts/artifacts/
+deweb/dist/
