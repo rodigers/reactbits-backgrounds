@@ -1,0 +1,10 @@
+.git
+.design
+.next
+node_modules
+contracts/artifacts
+contracts/cache
+deweb/dist
+*.log
+.env
+.env.*
