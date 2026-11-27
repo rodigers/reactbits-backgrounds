@@ -9,13 +9,14 @@
 
 ---
 
-## 1. The Problem: Audited Smart Contracts Still Lose \$1.4B When Browsers & Relays Lie
+## 1. The Problem: Audited Smart Contracts Still Lose Billions When Browsers, Keys & Relays Fail
 
-The largest institutional custody exploits in Web3 history—led by the **\$1.4B Bybit Safe{Wallet} compromise** and repeated DNS/CDN supply-chain injections—did **not** exploit Solidity vulnerabilities. They exploited three structural Web2 weaknesses shared by conventional multisigs:
+The largest custody compromises in Web3 history—across **BadgerDAO, Curve, Balancer, Ledger Connect Kit, Bybit Safe{Wallet}, and compromised DAO admin multisigs**—did **not** rely on Solidity compiler bugs. They exploited four structural gaps shared by conventional software multisigs:
 
-1. **Mutable Web2 Frontends & Blind Signing (CDN / S3 / DNS):** Compromised JavaScript renders a benign token transfer on screen while tricking hardware-wallet signers into blind-signing a malicious `DELEGATECALL` implementation swap (`upgradeTo`) or unlimited ERC-20 `approve(MAX_UINT256)`.
-2. **Centralized Signature Relays (`safe-transaction-service`):** Pending EIP-712 proposals and partial signatures sit on centralized REST servers—exposing treasury alpha and creating a single point of payload substitution.
-3. **Absence of Non-Upgradeable Hardware Policy Gates:** Conventional multisigs lack immutable gate-level circuits enforcing `DELEGATECALL` prohibition, cumulative epoch outflow caps, and single-signer emergency-freeze latches that survive compromised endpoints.
+1. **Mutable Web2 Frontends, DNS & CDN Injections (S3 / DNS / NPM):** Compromised JavaScript renders a benign token transfer on screen while tricking signers into confirming malicious `DELEGATECALL` proxy swaps (`upgradeTo`) or hijacked recipients.
+2. **Blind-Signing & `approve(MAX_UINT256)` Allowance Traps:** Hardware wallets and browser popups obscure raw calldata, leading treasurers to authorize unlimited ERC-20 operator drains.
+3. **Compromised Signer Keys Without Stateful Epoch Ceilings:** Once quorum keys are phished or leaked, standard multisigs let an attacker drain 100% of vault reserves in one block because no immutable hardware velocity limit exists.
+4. **Centralized Signature Relays (`safe-transaction-service`):** Pending EIP-712 proposals and partial signatures sit on Web2 servers—exposing treasury alpha and creating a single point of payload substitution.
 
 ---
 
@@ -84,10 +85,22 @@ SiliconSafe strictly enforces **zero fake balances, zero fabricated proposals, a
 | **DeWebHub (TapeSend Proxy)** | `0xe61A9C7213a6Aa616C246a2B569e555B417b25ee` | Live `digestOf()`, `endpointOf()`, `inboxCount()`, `outboxCount()` |
 | **USDT0 (X Layer)** | `0x779Ded0c9e1022225f8E0630b35a9b54bE713736` | Live ERC-20 `balanceOf` queried for connected wallets on `/vault` |
 
-### SiliconSafe Artifacts Status
+### Live SiliconSafe Contracts Deployed on OKX X Layer Mainnet (Blocks `#77046754`..`#77046790`)
+
+| Artifact | Live X Layer Mainnet Address / ID | Deployment Transaction Hash |
+|---|---|---|
+| **TAP02ReferenceProcessor** | `0x7808d4d90b353a42a75a1dd1fefbe2fa593ec5b9` | `0x4fc777fdb96be7aa6611fb9d6259a24d5fdbfdffb34b90c1dcc414a2f681b14d` |
+| **CompositeTreasuryBIOS** (`circuitId = 1`) | `keccak256`: `0xb8cad94e1c855dc3d2e203e9059cb6425d3a7e2c87d27f4c49b6ea78364f4e51` | `0xfea1b9293dfa3411b6e75528aebf0aa55175b7f90fe5d60b50b34e7edf5d919f` |
+| **SiliconSafeFactory** | `0xa33eade97e5f68d8f730cee0a581dbb296229cac` | `0xdc5540c1be70ab78ffdeedc0c7dbec29fba43735b6ce749f4cf929b446352127` |
+| **SiliconSafeHerald** | `0x2218127e6f83cca1323b59d6555ac24532bb275d` | `0x9bea315737457b917889869915458618c5560dc0b6d44871d46cc1e4f6da7816` |
+| **Genesis SiliconSafeVault** | `0xB67694F52C3A5A861aB88DD82CAe6572937B34Ed` | `0x6f2c210a8a8d972482ae62e98b504c6f91e337c7b44b1802a47c0d3319d9c579` |
+
+### Application Execution Modes & DeWEB Status
+- **Production-First On-Chain App (`/deploy`, `/vault`, `/tapesend`):** Defaults to **Live X Layer Mainnet** (`walletClient.writeContract` + real `allVaults()`, `SiliconSafeVault` state, and `DeWebHub` inbox/outbox), with an explicit **Gasless Sandbox Mode** switch in the sidebar so evaluators without OKB gas can test every flow safely.
+- **Pricing Onboarding Flow (`/deploy?plan=starter|growth|institutional&billing=annual|monthly`):** Launch-discounted SaaS plans (`$39` / `$119` / `$319` annual, `$49` / `$149` / `$399` monthly) carry directly into plan activation & vault deployment.
 - **TAP-02 Compiler & Policy Chips (`circuits/`):** Production-complete and **verified bit-for-bit against live X Layer Mainnet processors** (`CPU #0/#1`, `CPU #272/#1`, `CPU #272/#15`).
-- **Solidity Vault Suite (`contracts/`):** `SiliconSafeVault.sol`, `SiliconSafeFactory.sol`, and `SiliconSafeHerald.sol` compiled (`solc 0.8.28`, `viaIR`) and verified across **6 real `@ethereumjs/evm` end-to-end execution proofs**. Ready for 1-command deployment with funded OKB gas (`DEPLOYER_PRIVATE_KEY=0x... node --experimental-strip-types contracts/scripts/deploy-xlayer.mjs --live`).
-- **DeWEB Bundle (`deweb/dist/index.html`):** Built (`13,608` bytes, `0` external CDNs, SHA-256 `0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec`), ready for `--live` `SiteRegistry` publication.
+- **Solidity Vault Suite (`contracts/`):** `SiliconSafeVault.sol`, `SiliconSafeFactory.sol`, and `SiliconSafeHerald.sol` compiled (`solc 0.8.28`, `viaIR`) and verified across **6 real `@ethereumjs/evm` end-to-end execution proofs** (`contracts/deployments/xlayer-196.json`).
+- **DeWEB Bundle (`deweb/dist/index.html` & `deweb/publish-site.mjs`):** Built (`13,608` bytes, `0` external CDNs, SHA-256 `0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec`). `deweb/publish-site.mjs --live` implements full `SiteRegistry` `putFile` / `appendChunk` publication and awaits a `0.08 OKB` ERC-6551 container (`ContainerOpener.FEE()`) + `CONTAINER=0x...`.
 
 ---
 

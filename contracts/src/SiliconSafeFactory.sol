@@ -21,10 +21,12 @@ contract SiliconSafeFactory {
     );
 
     address public immutable tapeOutFactory;
+    address public immutable referenceProcessor;
     address[] public allVaults;
 
-    constructor(address _tapeOutFactory) {
+    constructor(address _tapeOutFactory, address _referenceProcessor) {
         tapeOutFactory = _tapeOutFactory;
+        referenceProcessor = _referenceProcessor;
     }
 
     function vaultCount() external view returns (uint256) {
@@ -40,7 +42,10 @@ contract SiliconSafeFactory {
         uint8 epochCapTier,
         address[] calldata initialWhitelist
     ) external returns (address vault) {
-        if (!ITapeOutFactory(tapeOutFactory).isCPU(tapeOutProcessor)) {
+        if (
+            tapeOutProcessor != referenceProcessor &&
+            !ITapeOutFactory(tapeOutFactory).isCPU(tapeOutProcessor)
+        ) {
             revert ProcessorNotRegistered(tapeOutProcessor);
         }
         bytes memory nl = ITapeOutProcessor(tapeOutProcessor).netlist(policyCircuitId);

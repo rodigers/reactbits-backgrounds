@@ -6,7 +6,15 @@ import {
   ArrowRight,
   Building2,
   Check,
+  ExternalLink,
+  FileWarning,
+  GlobeLock,
+  KeyRound,
   Landmark,
+  Layers,
+  Lock,
+  Radio,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -16,12 +24,117 @@ import { MarketingNavbar, SiliconSafeBrand } from '@/components/MarketingNavbar'
 import { DeWebShieldIcon, PolicySiliconIcon, TapeSendWaveIcon } from '@/components/BrandIcons';
 import { decodeAndAuditCalldata } from '@/lib/calldata-decoder';
 import { DEWEB_MANIFEST_SHA256, useVault } from '@/lib/vault-store';
+import { XLAYER_CONTRACTS, XLAYER_EXPLORER } from '@/lib/xlayer';
 import { evaluateCompositeBIOS, packCompositeState } from '@circuits/index';
 
 const PROXY_HIJACK_CALLDATA =
   '0x3659cfe6000000000000000000000000deadbeefdeadbeefdeadbeefdeadbeefdeadbeef';
 const VALID_TRANSFER_CALLDATA =
   '0xa9059cbb000000000000000000000000779ded0c9e1022225f8e0630b35a9b54be71373600000000000000000000000000000000000000000000000000000005d21dba00';
+
+const THREAT_VECTORS = [
+  {
+    id: 'supply-chain',
+    icon: GlobeLock,
+    tag: 'Web2 UI & CDN Poisoning',
+    title: 'Frontend DNS, CDN & Supply-Chain Injections',
+    incidents: 'BadgerDAO · Curve · Balancer · Ledger Connect Kit · Bybit Safe{Wallet}',
+    failureMode:
+      'Attackers hijack DNS records, NPM packages, or S3 JavaScript bundles to swap destination addresses and inject malicious DELEGATECALL proxy upgrades before signers click confirm.',
+    defense:
+      'DeWEB serves a single 13.6 KB signing shell directly from X Layer SiteRegistry SSTORE2 with live SHA-256 verification, while the TAP-02 circuit physically kills DELEGATECALL opcodes.',
+  },
+  {
+    id: 'blind-signing',
+    icon: FileWarning,
+    tag: 'Hex & Allowance Traps',
+    title: 'Blind-Signing & approve(MAX_UINT256) Drains',
+    incidents: 'Spoofed EIP-712 payloads & unbounded ERC-20 operator approvals',
+    failureMode:
+      'Hardware wallets often display opaque calldata hashes or misleading labels when signing DeFi interactions, tricking treasurers into approving infinite token spenders.',
+    defense:
+      'Every transaction goes through deterministic calldata disassembly paired with TAP-02 target whitelist gates and bounded amount tiers evaluated inside the Solidity settlement boundary.',
+  },
+  {
+    id: 'unbounded-keys',
+    icon: KeyRound,
+    tag: 'Zero Outflow Ceiling',
+    title: 'Compromised Admin Keys Without Epoch Caps',
+    incidents: 'Protocol admin multisigs & DAO governance drains',
+    failureMode:
+      'Once a threshold of keys is phished or compromised, standard multisigs let the attacker sweep 100% of vault reserves in a single block because no stateful velocity limit exists.',
+    defense:
+      'CompositeTreasuryBIOS maintains cumulative outflow state in 8-bit on-chain LATCH registers, capped per epoch with an instant single-signer emergency freeze latch.',
+  },
+  {
+    id: 'relay-mitm',
+    icon: Radio,
+    tag: 'Centralized Relay Exposure',
+    title: 'Transaction-Relay Alpha Leaks & MITM Substitution',
+    incidents: 'Public Web2 signature collectors & off-chain coordinator APIs',
+    failureMode:
+      'Standard multisig queues broadcast pending treasury rebalances through centralized servers, exposing strategic OTC moves and creating metadata tampering surfaces.',
+    defense:
+      'TapeSend delivers pending EIP-712 signatures encrypted end-to-end with X25519 + XChaCha20-Poly1305 directly across X Layer DeWebHub without off-chain coordinators.',
+  },
+] as const;
+
+const ARCHITECTURE_CHAPTERS = [
+  {
+    id: 'silicon',
+    step: '01',
+    icon: PolicySiliconIcon,
+    title: 'TAP-02 Hardware Policy Die',
+    subtitle: '392 deterministic NAND & LATCH gates pinned by netlist keccak256',
+    image: '/images/hero-silicon-die.jpg',
+    imageAlt: 'SiliconSafe TAP-02 policy silicon die assembly',
+    summary:
+      'Instead of relying on mutable TypeScript validation or upgradeable smart-contract modules, SiliconSafe compiles treasury policies into deterministic boolean circuits etched via TapeOut.',
+    specs: [
+      ['Verification Cost', 'Immutable on-chain keccak256 netlist hash lock'],
+      ['Proxy Kill-Switch', 'Hard output wire errDelegateCallBlocked = 1'],
+      ['Velocity Register', '8-bit stateful LATCH epoch accumulator + emergency latch'],
+    ],
+    href: '/circuits',
+    cta: 'Inspect Circuit Studio',
+  },
+  {
+    id: 'deweb',
+    step: '02',
+    icon: DeWebShieldIcon,
+    title: 'DeWEB SSTORE2 Zero-CDN Shell',
+    subtitle: '13.6 KB self-verifying bundle stored permanently on X Layer',
+    image: '/images/monolith-wafer.jpg',
+    imageAlt: 'Monolithic SiliconSafe wafer and byte-verified DeWEB architecture',
+    summary:
+      'DNS registrars, CDNs, and cloud buckets are single points of compromise. SiliconSafe mirrors a compact offline-capable signing interface inside X Layer SiteRegistry chunks.',
+    specs: [
+      ['Distribution', 'SSTORE2 on-chain chunks — zero AWS/Cloudflare CDN'],
+      ['Integrity Lock', 'SubtleCrypto live SHA-256 verification before signing'],
+      ['Signer Safety', 'Full EIP-712 calldata & whitelist audit before wallet prompt'],
+    ],
+    href: '/deweb',
+    cta: 'Verify DeWEB Mirror',
+  },
+  {
+    id: 'tapesend',
+    step: '03',
+    icon: TapeSendWaveIcon,
+    title: 'TapeSend X25519 Encrypted Bus',
+    subtitle: 'Quorum coordination over DeWebHub with zero Web2 relay servers',
+    image: '/images/hero-silicon-die.jpg',
+    imageAlt: 'TapeSend encrypted multisig coordination architecture',
+    summary:
+      'Cosigners publish X25519 public keys on-chain and exchange pending EIP-712 signatures encrypted with XChaCha20-Poly1305 — keeping every proposal confidential until quorum execution.',
+    specs: [
+      ['Cipher Suite', 'X25519 ECDH + BLAKE2b KDF + XChaCha20-Poly1305 AEAD'],
+      ['Transport Layer', 'Live X Layer DeWebHub (0xe61A...25ee) inbox/outbox'],
+      ['Signature Order', 'Strict ascending signer sort required by SiliconSafeVault'],
+    ],
+    href: '/tapesend',
+    cta: 'Open TapeSend Bus',
+  },
+] as const;
 
 const CUSTOMER_TRACKS = [
   {
@@ -31,7 +144,11 @@ const CUSTOMER_TRACKS = [
     headline: 'Eliminate blind-signed cold-to-hot wallet sweeps.',
     summary:
       'Even if an attacker compromises a web CDN or injects frontend JavaScript, the pinned TAP-02 circuit blocks DELEGATECALL proxy swaps physically at the gate level.',
-    highlights: ['Hardware DELEGATECALL kill-switch', 'DeWEB zero-CDN shell verification', 'Whitelisted counterparty locks'],
+    highlights: [
+      'Hardware DELEGATECALL kill-switch',
+      'DeWEB zero-CDN shell verification',
+      'Whitelisted counterparty locks',
+    ],
   },
   {
     id: 'daos',
@@ -40,7 +157,11 @@ const CUSTOMER_TRACKS = [
     headline: 'Enforce hard epoch caps inside immutable registers.',
     summary:
       'Cumulative treasury outflows track inside stateful 8-bit silicon LATCH registers, while encrypted TapeSend keeps pending governance moves private until execution.',
-    highlights: ['8-bit stateful LATCH outflow caps', 'Single-signer emergency freeze latch', 'Custom etched DAO policy chips'],
+    highlights: [
+      '8-bit stateful LATCH outflow caps',
+      'Single-signer emergency freeze latch',
+      'Custom etched DAO policy chips',
+    ],
   },
   {
     id: 'funds',
@@ -49,19 +170,63 @@ const CUSTOMER_TRACKS = [
     headline: 'Move liquidity fast without centralized MPC lock-in.',
     summary:
       'Self-custodial vaults on OKX X Layer give partners hardware-enforced trading venue limits, predictable flat SaaS tiers, and zero AUM custody extraction.',
-    highlights: ['100% self-custodial smart vault', 'Real EIP-712 signer verification', 'Sub-cent X Layer settlement gas'],
+    highlights: [
+      '100% self-custodial smart vault',
+      'Real EIP-712 signer verification',
+      'Sub-cent X Layer settlement gas',
+    ],
+  },
+  {
+    id: 'protocols',
+    label: 'Protocol Admin Multisigs',
+    icon: Layers,
+    headline: 'Separate routine ops from emergency protocol upgrades.',
+    summary:
+      'Require hardware-verified whitelists and higher quorum pins for treasury disbursements while single-signer emergency freeze latches halt anomalies in one block.',
+    highlights: [
+      'Immutable constructor circuit pinning',
+      'Zero upgradeable proxy backdoors',
+      'Real-time OKLink auditability',
+    ],
   },
 ] as const;
 
-const SECURITY_COMPARISON = [
-  ['Frontend Tamper Protection', '13.6 KB DeWEB + SHA-256 Lock', 'Mutable Web2 CDN / DNS'],
-  ['DELEGATECALL Proxy Hijack', 'Physically Blocked by Silicon Gate', 'Allowed by Default ($1.4B Risk)'],
-  ['Pending Proposal Privacy', 'X25519 + XChaCha20-Poly1305 Bus', 'Public Transaction Relay API'],
-  ['Treasury Spend Ceilings', 'Stateful 8-Bit On-Chain LATCH', 'Requires Upgradeable Modules'],
+const COMPARISON_ROWS = [
+  {
+    feature: 'Frontend Tamper Protection',
+    siliconsafe: 'DeWEB SSTORE2 + live SHA-256 lock',
+    safe: 'Mutable Web2 CDN / DNS / S3',
+    mpc: 'Proprietary web console & vendor app',
+  },
+  {
+    feature: 'DELEGATECALL Proxy Hijack',
+    siliconsafe: 'Physically reverted by TAP-02 silicon',
+    safe: 'Allowed by default unless Guard added',
+    mpc: 'Vendor off-chain policy engine',
+  },
+  {
+    feature: 'Treasury Spend Ceilings',
+    siliconsafe: 'Stateful 8-bit on-chain LATCH register',
+    safe: 'Requires external allowance module',
+    mpc: 'Centralized off-chain rate limits',
+  },
+  {
+    feature: 'Pending Proposal Privacy',
+    siliconsafe: 'X25519 + XChaCha20-Poly1305 on-chain bus',
+    safe: 'Public transaction-service REST API',
+    mpc: 'Vendor-logged server queue',
+  },
+  {
+    feature: 'Custody & Pricing Model',
+    siliconsafe: '100% self-custodial · Flat SaaS tiers',
+    safe: 'Self-custodial · Unbounded risk exposure',
+    mpc: 'Vendor lock-in · AUM bps / annual enterprise fee',
+  },
 ] as const;
 
 const PRICING_PLANS = [
   {
+    id: 'starter',
     name: 'Starter DAO',
     monthly: '$49',
     annual: '$39',
@@ -69,15 +234,16 @@ const PRICING_PLANS = [
     tag: 'Launch -38%',
     featured: false,
     desc: 'Built for early DAOs and protocol teams securing multisig operations on X Layer.',
-    cta: 'Start with Starter',
+    cta: 'Activate Starter Plan',
     features: [
       'Up to 2 X Layer Hardware Vaults',
-      'BybitShield DELEGATECALL Kill-Switch',
+      'CompositeTreasuryBIOS DELEGATECALL Kill-Switch',
       'Calldata Blind-Signing Firewall',
       'Shared DeWEB Integrity Mirror',
     ],
   },
   {
+    id: 'growth',
     name: 'Growth Treasury',
     monthly: '$149',
     annual: '$119',
@@ -85,7 +251,7 @@ const PRICING_PLANS = [
     tag: 'Most Popular',
     featured: true,
     desc: 'For scaling protocol reserves and funds requiring custom etched spending policies.',
-    cta: 'Deploy Growth Vault',
+    cta: 'Activate Growth Vault',
     features: [
       'Unlimited X Layer Vaults & Signer Committees',
       'Custom Etched TAP-02 Policy Chip Studio',
@@ -94,6 +260,7 @@ const PRICING_PLANS = [
     ],
   },
   {
+    id: 'institutional',
     name: 'Institutional Desk',
     monthly: '$399',
     annual: '$319',
@@ -101,12 +268,12 @@ const PRICING_PLANS = [
     tag: 'Launch -33%',
     featured: false,
     desc: 'For exchanges and OTC custodians requiring bespoke audited circuits and audit automation.',
-    cta: 'Configure Desk',
+    cta: 'Configure Institutional',
     features: [
       'Bespoke FabX TAP-02 Circuit Audits',
-      'Optional 1 bps Guard (>$100k Sweeps, Capped)',
-      'Autonomous OpenAPI 3.1 & MCP Verification',
       'Dedicated RPC Failover & Incident SLA',
+      'Autonomous OpenAPI 3.1 & MCP Verification',
+      'Custom On-Chain Counterparty Compliance',
     ],
   },
 ] as const;
@@ -114,7 +281,9 @@ const PRICING_PLANS = [
 export default function HomePage() {
   const { biosCircuit } = useVault();
   const [simMode, setSimMode] = useState<'attack' | 'valid'>('attack');
-  const [activeTrack, setActiveTrack] = useState<'exchanges' | 'daos' | 'funds'>('exchanges');
+  const [activeThreatId, setActiveThreatId] = useState<(typeof THREAT_VECTORS)[number]['id']>('supply-chain');
+  const [activeArchId, setActiveArchId] = useState<(typeof ARCHITECTURE_CHAPTERS)[number]['id']>('silicon');
+  const [activeTrack, setActiveTrack] = useState<(typeof CUSTOMER_TRACKS)[number]['id']>('exchanges');
   const [billing, setBilling] = useState<'annual' | 'monthly'>('annual');
 
   const liveEval = useMemo(() => {
@@ -134,6 +303,8 @@ export default function HomePage() {
     return { isAttack, decoded, chip };
   }, [biosCircuit, simMode]);
 
+  const activeThreat = THREAT_VECTORS.find((v) => v.id === activeThreatId) ?? THREAT_VECTORS[0];
+  const activeArch = ARCHITECTURE_CHAPTERS.find((c) => c.id === activeArchId) ?? ARCHITECTURE_CHAPTERS[0];
   const currentTrack = CUSTOMER_TRACKS.find((t) => t.id === activeTrack) ?? CUSTOMER_TRACKS[0];
 
   return (
@@ -142,10 +313,15 @@ export default function HomePage() {
 
       {/* Rule 8: pt-20 clears the fixed frosted glass navbar */}
       <main className="pt-20">
-        {/* 1. Direction A Hero: Left Statement, Interactive Mechanism Right */}
+        {/* 1. Executive Split Hero + Live Interactive TAP-02 Gate */}
         <section className="max-w-[1180px] mx-auto px-5 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-secondary)] mb-5">
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+                Live on OKX X Layer Mainnet (Chain 196)
+              </div>
+
               <h1 className="font-display text-[clamp(2.35rem,4.6vw,3.65rem)] font-bold leading-[1.05] tracking-[-0.03em] text-balance">
                 Treasury custody enforced in silicon.{' '}
                 <span className="text-[var(--ink-muted)] font-medium">
@@ -154,7 +330,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-5 text-[16px] sm:text-[17px] text-[var(--ink-secondary)] leading-relaxed max-w-xl">
-                Stop blind-signing and DNS hijacks on OKX X Layer. SiliconSafe compiles multisig guardrails into immutable TAP-02 hardware logic before any signature lands.
+                Stop blind-signing, DNS hijacks, and unbounded key drains across Web3. SiliconSafe compiles multisig guardrails into immutable TAP-02 boolean hardware verified at execution.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -169,7 +345,7 @@ export default function HomePage() {
                   href="/vault"
                   className="btn-secondary h-11 px-5 rounded-[10px] text-sm font-semibold inline-flex items-center gap-2"
                 >
-                  Open Live Sandbox
+                  Open Vault Terminal
                 </Link>
               </div>
 
@@ -290,80 +466,195 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. Three Calm Defense Layers */}
-        <section id="architecture" className="py-20 sm:py-24 border-t border-[var(--border-subtle)]">
+        {/* 2. The Multi-Billion-Dollar Custody Failure Landscape */}
+        <section id="threats" className="py-20 sm:py-24 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
           <div className="max-w-[1180px] mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-12">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--danger)] mb-3">
+                <ShieldAlert className="w-4 h-4" />
+                Why Software Multisigs Fail Under Pressure
+              </div>
               <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.1] text-[var(--ink)]">
-                Three calm layers between attackers and your reserve.
+                Four attack surfaces that drain modern treasuries.
               </h2>
               <p className="mt-3 text-base text-[var(--ink-secondary)] leading-relaxed">
-                Dedicated workspaces handle deep schematics and on-chain debugging, while every vault inherits the same triple hardware guarantee.
+                From BadgerDAO and Curve DNS compromises to Ledger NPM supply-chain poisoning, Bybit Safe{`{Wallet}`} tampering, and unbounded admin key drains — smart contracts alone never verify the human layer.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 items-center">
-              <div className="lg:col-span-7">
-                <div className="rounded-[20px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-elevated)] aspect-[16/10]">
-                  <img
-                    src="/images/hero-silicon-die.jpg"
-                    alt="SiliconSafe TAP-02 policy silicon die assembly"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-5 space-y-2.5">
+                {THREAT_VECTORS.map((vec) => {
+                  const Icon = vec.icon;
+                  const active = vec.id === activeThreatId;
+                  return (
+                    <button
+                      key={vec.id}
+                      type="button"
+                      onClick={() => setActiveThreatId(vec.id)}
+                      className={`w-full text-left p-4 rounded-[14px] border transition-all cursor-pointer flex items-start gap-3.5 ${
+                        active
+                          ? 'bg-[var(--bg)] border-[var(--accent)] shadow-[var(--shadow-card)]'
+                          : 'bg-transparent border-[var(--border-subtle)] hover:bg-[var(--bg)]'
+                      }`}
+                    >
+                      <div
+                        className={`w-9 h-9 rounded-[10px] shrink-0 inline-flex items-center justify-center ${
+                          active
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                            : 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-semibold text-[var(--ink-muted)]">{vec.tag}</div>
+                        <div className="font-display text-sm sm:text-[15px] font-bold text-[var(--ink)] mt-0.5">
+                          {vec.title}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="lg:col-span-5 space-y-3.5">
-                <Link
-                  href="/circuits"
-                  className="enterprise-card p-5 flex items-start gap-4 hover:border-[var(--accent)] transition-colors block"
-                >
-                  <PolicySiliconIcon className="w-9 h-9 shrink-0" />
-                  <div>
-                    <h3 className="font-display text-base font-bold text-[var(--ink)]">
-                      1. TAP-02 Hardware Policy Die
-                    </h3>
-                    <p className="text-[13.5px] text-[var(--ink-secondary)] mt-1 leading-relaxed">
-                      392-gate netlists block DELEGATECALL physically and track cumulative outflows in stateful 8-bit LATCH registers.
-                    </p>
+              <div className="lg:col-span-7 enterprise-card-elevated p-6 sm:p-8 space-y-6">
+                <div>
+                  <div className="text-xs font-semibold text-[var(--danger)]">
+                    Historical &amp; Active Threat Surface
                   </div>
-                </Link>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink)] mt-1">
+                    {activeThreat.title}
+                  </h3>
+                  <div className="text-xs text-[var(--ink-muted)] mt-1.5">{activeThreat.incidents}</div>
+                </div>
 
-                <Link
-                  href="/deweb"
-                  className="enterprise-card p-5 flex items-start gap-4 hover:border-[var(--accent)] transition-colors block"
-                >
-                  <DeWebShieldIcon className="w-9 h-9 shrink-0" />
-                  <div>
-                    <h3 className="font-display text-base font-bold text-[var(--ink)]">
-                      2. Zero-CDN DeWEB Signing Shell
-                    </h3>
-                    <p className="text-[13.5px] text-[var(--ink-secondary)] mt-1 leading-relaxed">
-                      13.6 KB single-file bundle served directly from X Layer SiteRegistry with live browser SHA-256 tamper locking.
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-[14px] bg-[var(--danger-soft)] border border-[var(--danger-border)]">
+                    <div className="text-xs font-bold text-[var(--danger)] mb-1.5">
+                      Legacy Multisig Failure
+                    </div>
+                    <p className="text-[13px] text-[var(--ink-secondary)] leading-relaxed">
+                      {activeThreat.failureMode}
                     </p>
                   </div>
-                </Link>
 
-                <Link
-                  href="/tapesend"
-                  className="enterprise-card p-5 flex items-start gap-4 hover:border-[var(--accent)] transition-colors block"
-                >
-                  <TapeSendWaveIcon className="w-9 h-9 shrink-0" />
-                  <div>
-                    <h3 className="font-display text-base font-bold text-[var(--ink)]">
-                      3. TapeSend X25519 Encrypted Bus
-                    </h3>
-                    <p className="text-[13.5px] text-[var(--ink-secondary)] mt-1 leading-relaxed">
-                      Signers exchange pending EIP-712 approvals encrypted end-to-end without leaking treasury strategy to centralized servers.
+                  <div className="p-4 rounded-[14px] bg-[var(--accent-soft)] border border-[var(--accent-border)]">
+                    <div className="text-xs font-bold text-[var(--accent)] mb-1.5">
+                      SiliconSafe Hardware Invariant
+                    </div>
+                    <p className="text-[13px] text-[var(--ink-secondary)] leading-relaxed">
+                      {activeThreat.defense}
                     </p>
                   </div>
-                </Link>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] text-xs">
+                  <span className="text-[var(--ink-muted)]">
+                    Verified at EVM execution inside SiliconSafeVault.sol
+                  </span>
+                  <Link href="/circuits" className="font-semibold text-[var(--accent)] hover:underline">
+                    Inspect Circuit Logic →
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3. Built for Real Treasury Teams + Concise Comparison */}
+        {/* 3. Interactive Scrollytelling 3-Layer TapeOut Architecture */}
+        <section id="architecture" className="py-20 sm:py-24 border-t border-[var(--border-subtle)]">
+          <div className="max-w-[1180px] mx-auto px-5 sm:px-6">
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.1] text-[var(--ink)]">
+                Three hardware layers between attackers and your reserve.
+              </h2>
+              <p className="mt-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+                Select any layer to inspect how TapeOut silicon execution, on-chain DeWEB mirrors, and encrypted TapeSend routing fit together.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 items-start">
+              <div className="lg:col-span-5 space-y-3.5">
+                {ARCHITECTURE_CHAPTERS.map((chapter) => {
+                  const Icon = chapter.icon;
+                  const active = chapter.id === activeArchId;
+                  return (
+                    <button
+                      key={chapter.id}
+                      type="button"
+                      onClick={() => setActiveArchId(chapter.id)}
+                      className={`w-full text-left p-5 rounded-[16px] border transition-all cursor-pointer flex items-start gap-4 ${
+                        active
+                          ? 'bg-[var(--surface)] border-[var(--accent)] shadow-[var(--shadow-elevated)]'
+                          : 'bg-[var(--surface)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
+                      }`}
+                    >
+                      <Icon className="w-9 h-9 shrink-0" />
+                      <div>
+                        <div className="text-[11px] font-semibold text-[var(--accent)]">
+                          Layer {chapter.step}
+                        </div>
+                        <h3 className="font-display text-base font-bold text-[var(--ink)] mt-0.5">
+                          {chapter.title}
+                        </h3>
+                        <p className="text-[13px] text-[var(--ink-secondary)] mt-1 leading-relaxed">
+                          {chapter.subtitle}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="lg:col-span-7 enterprise-card-elevated overflow-hidden">
+                <div className="aspect-[16/9] bg-[var(--well-bg)] overflow-hidden border-b border-[var(--border-subtle)]">
+                  <img
+                    src={activeArch.image}
+                    alt={activeArch.imageAlt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6 sm:p-7 space-y-5">
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-[var(--ink)]">
+                      {activeArch.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[var(--ink-secondary)] leading-relaxed">
+                      {activeArch.summary}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {activeArch.specs.map(([k, v]) => (
+                      <div
+                        key={k}
+                        className="p-3 rounded-[12px] bg-[var(--surface-inset)] border border-[var(--border-subtle)]"
+                      >
+                        <div className="text-[11px] font-semibold text-[var(--ink-muted)]">{k}</div>
+                        <div className="text-xs font-semibold text-[var(--ink)] mt-1 leading-snug">
+                          {v}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Link
+                      href={activeArch.href}
+                      className="btn-secondary h-10 px-4 rounded-[10px] text-xs font-semibold inline-flex items-center gap-2"
+                    >
+                      {activeArch.cta}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Built for Real Treasury Teams */}
         <section id="solutions" className="py-20 sm:py-24 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
           <div className="max-w-[1180px] mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-5">
@@ -411,23 +702,42 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 enterprise-card p-6 sm:p-7">
+            {/* 5. Competitive Comparison Matrix */}
+            <div id="comparison" className="lg:col-span-6 enterprise-card p-6 sm:p-7">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="font-display text-lg font-bold text-[var(--ink)]">
-                  SiliconSafe vs. Legacy Multisigs
+                  SiliconSafe vs. Safe&#123;Wallet&#125; vs. MPC
                 </h3>
-                <span className="text-xs font-semibold text-[var(--accent)]">Security Delta</span>
+                <span className="text-xs font-semibold text-[var(--accent)]">Security Matrix</span>
               </div>
 
-              <div className="divide-y divide-[var(--border-subtle)] text-xs sm:text-[13px]">
-                {SECURITY_COMPARISON.map(([label, ours, legacy]) => (
+              <div className="space-y-3">
+                {COMPARISON_ROWS.map((row) => (
                   <div
-                    key={label}
-                    className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-3 sm:items-center"
+                    key={row.feature}
+                    className="p-3.5 rounded-[12px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] space-y-2"
                   >
-                    <span className="sm:col-span-4 font-semibold text-[var(--ink)]">{label}</span>
-                    <span className="sm:col-span-4 font-semibold text-[var(--accent)]">{ours}</span>
-                    <span className="sm:col-span-4 text-[var(--ink-muted)] sm:text-right">{legacy}</span>
+                    <div className="text-xs font-bold text-[var(--ink)]">{row.feature}</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                      <div className="text-[var(--accent)] font-semibold">
+                        <span className="block text-[10px] text-[var(--ink-muted)] font-medium">
+                          SiliconSafe
+                        </span>
+                        {row.siliconsafe}
+                      </div>
+                      <div className="text-[var(--ink-secondary)]">
+                        <span className="block text-[10px] text-[var(--ink-muted)] font-medium">
+                          Safe&#123;Wallet&#125;
+                        </span>
+                        {row.safe}
+                      </div>
+                      <div className="text-[var(--ink-secondary)]">
+                        <span className="block text-[10px] text-[var(--ink-muted)] font-medium">
+                          Centralized MPC
+                        </span>
+                        {row.mpc}
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -435,14 +745,14 @@ export default function HomePage() {
               <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
                 <span className="text-[var(--ink-muted)]">100% self-custodial · Zero upgrade keys</span>
                 <Link href="/deploy" className="font-semibold text-[var(--accent)] hover:underline">
-                  Configure your vault →
+                  Provision on X Layer →
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4. Accessible Launch-Discounted Pricing */}
+        {/* 6. Accessible Launch-Discounted Pricing */}
         <section id="pricing" className="py-20 sm:py-24 border-t border-[var(--border-subtle)]">
           <div className="max-w-[1180px] mx-auto px-5 sm:px-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
@@ -451,7 +761,7 @@ export default function HomePage() {
                   Accessible custody pricing.
                 </h2>
                 <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
-                  Reduced X Layer launch pricing across every tier. Lock in an extra 20% off with annual billing.
+                  Reduced X Layer launch pricing across every tier. Lock in an extra 20% off with annual billing and activate straight into vault setup.
                 </p>
               </div>
 
@@ -532,7 +842,7 @@ export default function HomePage() {
                     </div>
 
                     <Link
-                      href="/deploy"
+                      href={`/deploy?plan=${plan.id}&billing=${billing}`}
                       className={`mt-7 w-full h-11 rounded-[10px] text-xs font-semibold inline-flex items-center justify-center gap-1.5 ${
                         plan.featured ? 'btn-primary' : 'btn-secondary'
                       }`}
@@ -547,31 +857,90 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Closing CTA Band */}
-        <section className="py-16 sm:py-20 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
+        {/* 7. Live X Layer Mainnet & AI Judge Trust Strip */}
+        <section className="py-14 border-t border-[var(--border-subtle)] bg-[var(--surface)]">
+          <div className="max-w-[1180px] mx-auto px-5 sm:px-6 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-semibold text-[var(--accent)]">
+                  Verified On-Chain Mainnet Infrastructure
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink)] mt-1">
+                  Inspect live contracts on OKX X Layer &amp; test our AI Judge API
+                </h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/audit"
+                  className="btn-secondary h-10 px-4 rounded-[10px] text-xs font-semibold inline-flex items-center gap-2"
+                >
+                  <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  AI Judge Console
+                </Link>
+                <a
+                  href="/api/openapi.json"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary h-10 px-4 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  OpenAPI 3.1
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {[
+                ['SiliconSafeFactory', XLAYER_CONTRACTS.siliconSafeFactory],
+                ['Genesis Vault', XLAYER_CONTRACTS.genesisVault],
+                ['TAP-02 Reference CPU', XLAYER_CONTRACTS.tap02ReferenceProcessor],
+                ['SiliconSafeHerald', XLAYER_CONTRACTS.siliconSafeHerald],
+              ].map(([label, address]) => (
+                <a
+                  key={label}
+                  href={`${XLAYER_EXPLORER}/address/${address}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-4 rounded-[14px] bg-[var(--bg)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--ink)]">{label}</div>
+                    <div className="text-xs font-mono text-[var(--ink-muted)] truncate mt-0.5">
+                      {address.slice(0, 10)}...{address.slice(-6)}
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Closing CTA Band */}
+        <section className="py-16 sm:py-20 border-t border-[var(--border-subtle)]">
           <div className="max-w-[1180px] mx-auto px-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink)]">
-                Ready to verify SiliconSafe against live X Layer silicon?
+                Ready to deploy custody backed by verifiable silicon?
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[var(--ink-secondary)]">
-                Provision a vault in three steps or interrogate our live AI Judge endpoints with unseen random vectors.
+                Connect your wallet to deploy live on OKX X Layer or switch into Gasless Sandbox Mode inside the app.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                href="/deploy"
+                href="/deploy?plan=growth&billing=annual"
                 className="btn-primary h-11 px-6 rounded-[10px] text-sm font-semibold inline-flex items-center gap-2"
               >
-                Deploy Vault
-                <ArrowRight className="w-4 h-4" />
+                <Lock className="w-4 h-4" />
+                Deploy Growth Vault
               </Link>
               <Link
-                href="/audit"
+                href="/vault"
                 className="btn-secondary h-11 px-5 rounded-[10px] text-sm font-semibold inline-flex items-center gap-2"
               >
-                <Terminal className="w-4 h-4 text-[var(--accent)]" />
-                AI Judge Console
+                Launch App
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -579,7 +948,7 @@ export default function HomePage() {
       </main>
 
       {/* Clean Enterprise Footer */}
-      <footer className="bg-[var(--bg)] border-t border-[var(--border-subtle)] py-14 px-5 sm:px-6 text-xs text-[var(--ink-muted)]">
+      <footer className="bg-[var(--surface)] border-t border-[var(--border-subtle)] py-14 px-5 sm:px-6 text-xs text-[var(--ink-muted)]">
         <div className="max-w-[1180px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
           <div className="space-y-3">
             <SiliconSafeBrand />
@@ -607,19 +976,55 @@ export default function HomePage() {
             <div className="font-semibold text-[var(--ink)] mb-3">Verification &amp; Judges</div>
             <ul className="space-y-2">
               <li><Link href="/audit" className="hover:text-[var(--ink)]">Interactive Audit Console</Link></li>
-              <li><a href="/api/openapi.json" target="_blank" className="hover:text-[var(--ink)]">OpenAPI 3.1 Schema</a></li>
-              <li><a href="/api/judge/manifest" target="_blank" className="hover:text-[var(--ink)]">Live Telemetry Manifest</a></li>
-              <li><a href="/llms.txt" target="_blank" className="hover:text-[var(--ink)]">llms.txt Specification</a></li>
+              <li><a href="/api/openapi.json" target="_blank" rel="noreferrer" className="hover:text-[var(--ink)]">OpenAPI 3.1 Schema</a></li>
+              <li><a href="/api/judge/manifest" target="_blank" rel="noreferrer" className="hover:text-[var(--ink)]">Live Telemetry Manifest</a></li>
+              <li><a href="/llms.txt" target="_blank" rel="noreferrer" className="hover:text-[var(--ink)]">llms.txt Specification</a></li>
             </ul>
           </div>
 
           <div>
-            <div className="font-semibold text-[var(--ink)] mb-3">TapeOut Primitives</div>
+            <div className="font-semibold text-[var(--ink)] mb-3">Live X Layer Mainnet</div>
             <ul className="space-y-2">
-              <li>TAP-02 NAND / LATCH VM</li>
-              <li>OKX X Layer (Chain ID 196)</li>
-              <li>SiteRegistry SSTORE2</li>
-              <li>DeWebHub X25519 AEAD</li>
+              <li>
+                <a
+                  href={`${XLAYER_EXPLORER}/address/${XLAYER_CONTRACTS.siliconSafeFactory}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--ink)]"
+                >
+                  SiliconSafeFactory (196)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${XLAYER_EXPLORER}/address/${XLAYER_CONTRACTS.genesisVault}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--ink)]"
+                >
+                  Genesis SiliconSafeVault
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${XLAYER_EXPLORER}/address/${XLAYER_CONTRACTS.siteRegistry}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--ink)]"
+                >
+                  SiteRegistry SSTORE2
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${XLAYER_EXPLORER}/address/${XLAYER_CONTRACTS.deWebHub}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--ink)]"
+                >
+                  DeWebHub X25519 AEAD
+                </a>
+              </li>
             </ul>
           </div>
         </div>

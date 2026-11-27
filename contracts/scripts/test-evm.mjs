@@ -108,7 +108,7 @@ async function main() {
   const expectedNetlistHash = keccak256(bios.netlistHex);
 
   // 3. Deploy SiliconSafeFactory & Create Vault (2-of-3, epochCap=100, initial whitelist=[recipient])
-  const safeFactoryAddr = await deploy(factoryArt, [mockFactoryAddr]);
+  const safeFactoryAddr = await deploy(factoryArt, [mockFactoryAddr, procAddr]);
   const createRes = await callContract(safeFactoryAddr, factoryArt.abi, 'createVault', [
     procAddr,
     circuitId,

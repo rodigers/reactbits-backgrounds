@@ -30,7 +30,10 @@ export async function GET() {
       blockNumber: telemetry.blockNumber,
       cpuCount: telemetry.cpuCount,
       gasPriceGwei: telemetry.gasPriceGwei,
-      contracts: XLAYER_CONTRACTS,
+      contracts: {
+        ...XLAYER_CONTRACTS,
+        biosCircuitId: XLAYER_CONTRACTS.biosCircuitId.toString(),
+      },
     },
     dewebBundle: {
       mirrorUrl: '/deweb-mirror.html',

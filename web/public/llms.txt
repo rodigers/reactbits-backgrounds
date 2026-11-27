@@ -26,9 +26,14 @@ Connect Claude, Cursor, Antigravity, or custom MCP judge harnesses directly:
 - Run: `npm run verify:all` (executes 6 independent suites: TAP-02 unit + custom synthesis proofs, live X Layer Mainnet parity, `solc 0.8.28` + `@ethereumjs/evm` end-to-end vault tests, live `DeWebHub.digestOf` X25519 parity, zero-CDN DeWEB SHA-256 verification, and MCP server self-test).
 - Static snapshot exported to `/verify.json` and `verification-report.json`.
 
-## 2. Verified Live X Layer Mainnet TapeOut Infrastructure (Chain ID 196)
+## 2. Verified Live X Layer Mainnet Infrastructure (Chain ID 196)
 - Primary RPC: `https://rpc.xlayer.tech` (Fallback: `https://xlayerrpc.okx.com`)
 - Explorer: `https://www.oklink.com/xlayer`
+- TAP02ReferenceProcessor (SiliconSafe): `0x7808d4d90b353a42a75a1dd1fefbe2fa593ec5b9` (tx `0x4fc777fdb96be7aa6611fb9d6259a24d5fdbfdffb34b90c1dcc414a2f681b14d`)
+- CompositeTreasuryBIOS Circuit ID `1` (`keccak256`: `0xb8cad94e1c855dc3d2e203e9059cb6425d3a7e2c87d27f4c49b6ea78364f4e51`, tx `0xfea1b9293dfa3411b6e75528aebf0aa55175b7f90fe5d60b50b34e7edf5d919f`)
+- SiliconSafeFactory (Live Mainnet): `0xa33eade97e5f68d8f730cee0a581dbb296229cac` (tx `0xdc5540c1be70ab78ffdeedc0c7dbec29fba43735b6ce749f4cf929b446352127`)
+- SiliconSafeHerald (Live Mainnet): `0x2218127e6f83cca1323b59d6555ac24532bb275d` (tx `0x9bea315737457b917889869915458618c5560dc0b6d44871d46cc1e4f6da7816`)
+- Genesis SiliconSafeVault (Live Mainnet): `0xB67694F52C3A5A861aB88DD82CAe6572937B34Ed` (tx `0x6f2c210a8a8d972482ae62e98b504c6f91e337c7b44b1802a47c0d3319d9c579`)
 - TapeOut Processor Factory (Proxy): `0x1f09DAeFA827f02CBb40967cc91b259763760761`
 - ERC-6551 Container Opener: `0x536adD8F30f03b69f6fbF29d425A816A0dC50106`
 - DeWEB SiteRegistry (Proxy): `0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6`
@@ -36,13 +41,14 @@ Connect Claude, Cursor, Antigravity, or custom MCP judge harnesses directly:
 - DeWebHub (TapeSend Proxy): `0xe61A9C7213a6Aa616C246a2B569e555B417b25ee`
 - USDT0 Token Contract (X Layer): `0x779Ded0c9e1022225f8E0630b35a9b54bE713736`
 
-## 3. Honest Deployment Status (Zero Fake Claims / Zero Fabricated Balances)
-- **Live on X Layer Mainnet (Read & Parity Verified):** All 5 TapeOut protocol contracts above are queried live on Chain ID 196 (`cpuCount`, `cpuAt`, `circuitInfo`, `netlist`, `step`, `DeWebHub.digestOf`, `endpointOf`, `inboxCount`, `outboxCount`, plus real `OKB` and `USDT0` wallet balances). Zero fabricated portfolio numbers exist anywhere in the UI.
-- **Compiled, EVM-Verified & Mainnet-Ready:** `SiliconSafeVault.sol`, `SiliconSafeFactory.sol`, and `SiliconSafeHerald.sol` (`solc 0.8.28`, `viaIR`) pass 6/6 real `@ethereumjs/evm` end-to-end tests with real secp256k1 EIP-712 signatures and 392-gate `CompositeTreasuryBIOS` execution. Ready for 1-command deploy via `contracts/scripts/deploy-xlayer.mjs --live`.
-- **DeWEB Zero-CDN Bundle (`deweb/dist/index.html`):** 13,608 bytes, 0 external CDNs, 1 SSTORE2 chunk (`~0.00039 OKB`), SHA-256 `0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec`.
+## 3. Honest Deployment Status (Live X Layer Mainnet + Gasless Sandbox Mode)
+- **Live on X Layer Mainnet (Blocks #77046754..#77046790):** `TAP02ReferenceProcessor`, `CompositeTreasuryBIOS` (`circuitId = 1`), `SiliconSafeFactory`, `SiliconSafeHerald`, and `Genesis SiliconSafeVault` are deployed on OKX X Layer Mainnet (`contracts/deployments/xlayer-196.json`).
+- **Dual Mode Web App (`Live X Layer Mainnet` default + `Gasless Sandbox`):** `/deploy`, `/vault`, and `/tapesend` execute real `walletClient.writeContract` transactions against X Layer Chain ID 196 by default, with a clear `Gasless Sandbox` switch in the sidebar so evaluators without OKB gas can test every flow safely. Zero fabricated portfolio balances exist anywhere in the UI.
+- **DeWEB Zero-CDN Bundle (`deweb/dist/index.html`):** 13,608 bytes, 0 external CDNs, 1 SSTORE2 chunk, SHA-256 `0x7c9e52ffa1824916c96c8408888b7df8714e9b5c21f348a7b47b3b7e090de0ec`. Live `SiteRegistry` `putFile`/`appendChunk` logic in `deweb/publish-site.mjs --live` is complete and awaits a `0.08 OKB` ERC-6551 container (`ContainerOpener.FEE()`) + `CONTAINER=0x...`.
 
 ## 4. Enterprise Custody Product Features & Web Routes
-- `/` — Enterprise overview, scrollytelling 3-layer defense architecture, interactive TAP-02 `BybitShield` simulator, and live X Layer Mainnet processor telemetry.
+- `/` — 7-section scrollytelling landing page covering historical Web3 custody threat vectors (DNS/CDN supply-chain, blind signing, unbounded keys, relay MITM), interactive `TAP-02` simulator, 3-layer defense architecture, industry solutions, competitive matrix, launch-discounted SaaS pricing (`$39` / `$119` / `$319`), and live Mainnet links.
+- `/deploy` — Plan Activation (`?plan=starter|growth|institutional&billing=annual|monthly`) + live `SiliconSafeFactory.createVault` on X Layer Mainnet (and Sandbox).
 - `/vault` — Live X Layer wallet reader, **Calldata Disassembler & Blind-Signing Firewall**, **Real EIP-712 ECDSA Signing** (`eth_signTypedData_v4` + `recoverTypedDataAddress`), TapeSend envelope sealing, and `CompositeTreasuryBIOS` execution.
 - `/circuits` — Interactive SVG schematic explorer for all 4 standard chips (`BybitShield`, `EpochVaultGuard`, `QuorumTimelock`, `CompositeTreasuryBIOS`), **Custom DAO Policy Chip Synthesis Studio** (`buildCustomEtchedPolicy` with downloadable `.tap02`), and live X Layer circuit parity verifier.
 - `/tapesend` — Client-side X25519 + XChaCha20-Poly1305 payload encryption/decryption + live X Layer `DeWebHub.digestOf` verification.

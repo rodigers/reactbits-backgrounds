@@ -1,0 +1,38 @@
+{
+  "network": "OKX X Layer Mainnet",
+  "chainId": 196,
+  "deployedAt": "2026-11-27T21:44:14.171Z",
+  "deployer": "0xC0d1AC70A3A32BceA4a124e65eb22eb5f0d0Adc2",
+  "tapeOutProtocol": {
+    "processorFactory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+    "deWebHub": "0xe61A9C7213a6Aa616C246a2B569e555B417b25ee",
+    "usdt0": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736"
+  },
+  "contracts": {
+    "tap02ReferenceProcessor": {
+      "address": "0x7808d4d90b353a42a75a1dd1fefbe2fa593ec5b9",
+      "txHash": "0x4fc777fdb96be7aa6611fb9d6259a24d5fdbfdffb34b90c1dcc414a2f681b14d",
+      "blockNumber": 77046754
+    },
+    "compositeBiosRegistration": {
+      "circuitId": 1,
+      "keccak256": "0xb8cad94e1c855dc3d2e203e9059cb6425d3a7e2c87d27f4c49b6ea78364f4e51",
+      "txHash": "0xfea1b9293dfa3411b6e75528aebf0aa55175b7f90fe5d60b50b34e7edf5d919f"
+    },
+    "siliconSafeFactory": {
+      "address": "0xa33eade97e5f68d8f730cee0a581dbb296229cac",
+      "txHash": "0xdc5540c1be70ab78ffdeedc0c7dbec29fba43735b6ce749f4cf929b446352127",
+      "blockNumber": 77046761
+    },
+    "siliconSafeHerald": {
+      "address": "0x2218127e6f83cca1323b59d6555ac24532bb275d",
+      "txHash": "0x9bea315737457b917889869915458618c5560dc0b6d44871d46cc1e4f6da7816",
+      "blockNumber": 77046786
+    },
+    "genesisVault": {
+      "address": "0xB67694F52C3A5A861aB88DD82CAe6572937B34Ed",
+      "txHash": "0x6f2c210a8a8d972482ae62e98b504c6f91e337c7b44b1802a47c0d3319d9c579",
+      "blockNumber": 77046790
+    }
+  }
+}

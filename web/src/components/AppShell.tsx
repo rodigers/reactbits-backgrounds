@@ -44,6 +44,8 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const {
+    executionMode,
+    setExecutionMode,
     telemetry,
     walletAddress,
     connectWallet,
@@ -59,7 +61,7 @@ export function AppShell({
 
   const SidebarInner = (
     <div className="flex flex-col h-full justify-between p-4">
-      <div className="space-y-5">
+      <div className="space-y-4">
         <div className="flex items-center justify-between px-2 pt-1">
           <Link href="/">
             <SiliconSafeBrand />
@@ -75,6 +77,32 @@ export function AppShell({
             ) : (
               <Moon className="w-3.5 h-3.5 text-[var(--ink-secondary)]" />
             )}
+          </button>
+        </div>
+
+        {/* Production vs Gasless Sandbox Explicit Toggle */}
+        <div className="p-1 rounded-xl bg-[var(--surface-inset)] border border-[var(--border-subtle)] grid grid-cols-2 gap-1 text-[11px] font-semibold">
+          <button
+            type="button"
+            onClick={() => setExecutionMode('mainnet')}
+            className={`py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
+              executionMode === 'mainnet'
+                ? 'bg-[var(--accent)] text-white shadow-xs'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            Live X Layer
+          </button>
+          <button
+            type="button"
+            onClick={() => setExecutionMode('sandbox')}
+            className={`py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
+              executionMode === 'sandbox'
+                ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            Gasless Sandbox
           </button>
         </div>
 
