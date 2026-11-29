@@ -238,7 +238,7 @@ export function DieMap({ circuit, signals, runKey, showLabels = true, duration =
       for (const p of lay.placed) {
         const n = p.node;
         const evaluated = p.rank <= progress;
-        const val = n.kind === 'OUTPUT' ? sig[n.signalIndex] : sig[n.signalIndex];
+        const val = sig[n.signalIndex];
         const high = evaluated && val === 1;
         if (n.kind === 'OUTPUT') {
           const isAllow = n.id === 100000;

@@ -9,6 +9,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    overflow-x: clip;
     transition: background-color var(--dur-3) ease, color var(--dur-3) ease;
   }
 
@@ -16,6 +17,7 @@
     min-height: 100dvh;
     background-color: var(--bg);
     color: var(--ink);
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
