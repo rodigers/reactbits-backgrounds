@@ -1,17 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { useVault } from '@/lib/vault-store';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '@/lib/theme-provider';
 import { SiliconSafeMark } from '@/components/BrandIcons';
 
 export function SiliconSafeBrand() {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex items-center gap-2.5 text-[var(--ink)]">
       <SiliconSafeMark size={30} />
-      <span className="font-display font-bold text-[16px] tracking-[-0.03em] text-[var(--ink)]">
+      <span className="font-display font-extrabold text-[21px] tracking-[-0.04em] leading-none">
         SiliconSafe
       </span>
     </span>
@@ -19,116 +18,117 @@ export function SiliconSafeBrand() {
 }
 
 const LINKS = [
-  { href: '#architecture', label: 'Defense Layers' },
-  { href: '#solutions', label: 'Solutions' },
+  { href: '#incidents', label: 'Incidents' },
+  { href: '#layers', label: 'How it works' },
+  { href: '#use-cases', label: 'Use cases' },
   { href: '#pricing', label: 'Pricing' },
-  { href: '/vault', label: 'Vault' },
-  { href: '/audit', label: 'AI Audit' },
+  { href: '#verify', label: 'Verify' },
 ];
 
+/**
+ * The hero bleeds to y=0. While the page is at the top the bar borrows the dark stage palette
+ * and has no surface; once scrolled it becomes a frosted bar in the active theme.
+ */
 export function MarketingNavbar() {
-  const { setCommandPaletteOpen } = useVault();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const overHero = !scrolled && !open;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50" style={{ background: 'transparent' }}>
-      <div className="frosted-nav-inner">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="shrink-0">
+      <div
+        data-theme={overHero ? 'dark' : undefined}
+        className={scrolled || open ? 'frosted-nav-inner' : 'border-b border-transparent'}
+        style={overHero ? { color: 'var(--ink)' } : undefined}
+      >
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+          <Link href="/" className="shrink-0" aria-label="SiliconSafe home">
             <SiliconSafeBrand />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Sections">
             {LINKS.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
-                className="px-3.5 py-2 rounded-[10px] text-[13.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-inset)] transition-colors"
+                className="px-3.5 py-2 text-[15px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
-              className="btn-secondary h-9 w-9 rounded-[10px] inline-flex items-center justify-center cursor-pointer"
+              className="h-10 w-10 inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors cursor-pointer"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[var(--accent)]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[var(--ink-secondary)]" />
-              )}
+              {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
-
-            <button
-              type="button"
-              onClick={() => setCommandPaletteOpen(true)}
-              className="btn-secondary h-9 px-3 rounded-[10px] text-xs font-medium text-[var(--ink-secondary)] inline-flex items-center gap-2 cursor-pointer"
-            >
-              <Search className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
-              <span>Command</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-[var(--surface-inset)] text-[var(--ink-muted)]">
-                ⌘K
-              </kbd>
-            </button>
-
             <Link
               href="/deploy"
-              className="btn-primary h-9 px-4 rounded-[10px] text-[13px] font-semibold inline-flex items-center gap-1.5"
+              className="btn-primary h-10 pl-4 pr-3 rounded-[8px] text-[15px] font-semibold inline-flex items-center gap-1.5"
+              style={overHero ? { background: 'var(--signal)', color: 'var(--signal-ink)' } : undefined}
             >
-              Deploy Vault
-              <ArrowRight className="w-3.5 h-3.5" />
+              Launch app
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1">
             <button
               type="button"
               onClick={toggleTheme}
-              className="btn-secondary h-11 w-11 rounded-[10px] inline-flex items-center justify-center cursor-pointer"
+              className="h-11 w-11 inline-flex items-center justify-center text-[var(--ink)] cursor-pointer"
               aria-label="Toggle theme"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="btn-secondary h-11 w-11 rounded-[10px] inline-flex items-center justify-center cursor-pointer"
-              aria-label="Menu"
+              className="h-11 w-11 inline-flex items-center justify-center text-[var(--ink)] cursor-pointer"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
-      </div>
 
-      {open && (
-        <div className="lg:hidden bg-[var(--surface)] border-b border-[var(--border-subtle)] px-5 py-4 space-y-1.5 shadow-lg">
-          {LINKS.map((item) => (
+        {open && (
+          <nav className="lg:hidden border-t border-[var(--border-subtle)] px-5 py-3" aria-label="Sections">
+            {LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block py-3 text-[17px] font-medium text-[var(--ink)] border-b border-[var(--border-subtle)] last:border-b-0"
+              >
+                {item.label}
+              </a>
+            ))}
             <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block px-3 py-2.5 rounded-[10px] text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-inset)]"
+              href="/deploy"
+              className="btn-primary mt-3 mb-2 h-12 rounded-[8px] text-[15px] font-semibold flex items-center justify-center gap-1.5"
             >
-              {item.label}
+              Launch app
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
-          ))}
-          <Link
-            href="/deploy"
-            onClick={() => setOpen(false)}
-            className="mt-2 w-full h-11 rounded-[10px] btn-primary text-sm font-semibold inline-flex items-center justify-center gap-1.5"
-          >
-            Deploy Vault <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      )}
+          </nav>
+        )}
+      </div>
     </header>
   );
 }

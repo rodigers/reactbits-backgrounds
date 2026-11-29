@@ -1,129 +1,76 @@
 import React from 'react';
 
 /**
- * Bespoke SiliconSafe architectural prism + Vault-Die mark.
- * Layered isometric titanium enclosure framing a mineral emerald silicon die aperture.
+ * SiliconSafe mark: a NAND gate (the only primitive TAP-02 policy circuits are built from)
+ * sitting inside a die frame with a pin-1 notch. The output bubble is the "signal" colour.
  */
 export function SiliconSafeMark({ size = 32 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 36 36"
+      viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="ss-hull" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1F2937" />
-          <stop offset="100%" stopColor="#0D1117" />
-        </linearGradient>
-        <linearGradient id="ss-core" x1="12" y1="11" x2="24" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#34D399" />
-          <stop offset="100%" stopColor="#0D6E52" />
-        </linearGradient>
-      </defs>
-
-      {/* Outer precision hexagonal vault housing */}
+      {/* Die frame with pin-1 notch */}
       <path
-        d="M18 2.5L31.5 10.25V25.75L18 33.5L4.5 25.75V10.25L18 2.5Z"
-        fill="url(#ss-hull)"
-        stroke="#374151"
-        strokeWidth="1.25"
+        d="M9 3.5H27.5V28.5H4.5V8L9 3.5Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
-
-      {/* Top titanium facet highlight */}
+      {/* NAND body */}
       <path
-        d="M18 4.8L29.2 11.2L18 17.6L6.8 11.2L18 4.8Z"
-        fill="#FFFFFF"
-        fillOpacity="0.07"
+        d="M10.5 11H16a5 5 0 0 1 0 10H10.5V11Z"
+        fill="currentColor"
       />
-
-      {/* Precision die pin traces (top/bottom/left/right) */}
-      <path
-        d="M14.5 7.5V10.2M21.5 7.5V10.2M14.5 25.8V28.5M21.5 25.8V28.5M8 14.5H10.8M8 21.5H10.8M25.2 14.5H28M25.2 21.5H28"
-        stroke="#6B7280"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-
-      {/* Inner beveled silicon containment frame */}
-      <rect
-        x="11"
-        y="11"
-        width="14"
-        height="14"
-        rx="3.2"
-        fill="#111827"
-        stroke="#4B5563"
-        strokeWidth="1.15"
-      />
-
-      {/* Mineral emerald logic gate aperture */}
-      <path
-        d="M18 13.5L22 15.8V20.2L18 22.5L14 20.2V15.8L18 13.5Z"
-        fill="url(#ss-core)"
-      />
-      <circle cx="18" cy="18" r="1.4" fill="#ECFDF5" />
+      {/* Input legs */}
+      <path d="M4.5 13.5H10.5M4.5 18.5H10.5" stroke="currentColor" strokeWidth="2" />
+      {/* Inverting bubble, the signal */}
+      <circle cx="23" cy="16" r="2.4" fill="var(--signal)" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }
 
-/**
- * Custom architectural icon for TAP-02 Policy Chip Studio
- */
+/** TAP-02 policy chip: die with pins and a lit core. */
 export function PolicySiliconIcon({ className = 'w-7 h-7' }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
-      <rect x="2" y="2" width="24" height="24" rx="7" fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="1.2" />
-      <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="#0D6E52" />
-      <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#34D399" />
+      <rect x="7.5" y="7.5" width="13" height="13" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="11.5" y="11.5" width="5" height="5" fill="var(--accent)" />
       <path
-        d="M11.5 5.5V8M16.5 5.5V8M11.5 20V22.5M16.5 20V22.5M5.5 11.5H8M5.5 16.5H8M20 11.5H22.5M20 16.5H22.5"
-        stroke="#0D6E52"
-        strokeWidth="1.35"
-        strokeLinecap="round"
+        d="M11 3.5V7.5M17 3.5V7.5M11 20.5V24.5M17 20.5V24.5M3.5 11H7.5M3.5 17H7.5M20.5 11H24.5M20.5 17H24.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
       />
     </svg>
   );
 }
 
-/**
- * Custom architectural icon for TapeSend X25519 Encrypted Bus
- */
+/** TapeSend: two endpoints exchanging a sealed payload. */
 export function TapeSendWaveIcon({ className = 'w-7 h-7' }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
-      <rect x="2" y="2" width="24" height="24" rx="7" fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="1.2" />
-      <circle cx="9.5" cy="14" r="2.2" fill="#0D6E52" />
-      <circle cx="18.5" cy="14" r="2.2" fill="#0D6E52" />
-      <path
-        d="M11.7 14H16.3M11.2 10.5C12.8 9.2 15.2 9.2 16.8 10.5M11.2 17.5C12.8 18.8 15.2 18.8 16.8 17.5"
-        stroke="#0D6E52"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <circle cx="14" cy="14" r="1.25" fill="#34D399" />
+      <rect x="3" y="10" width="6" height="8" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="19" y="10" width="6" height="8" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9 14H19" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2 2.4" />
+      <rect x="12" y="11.5" width="4" height="5" fill="var(--accent)" />
     </svg>
   );
 }
 
-/**
- * Custom architectural icon for DeWEB SSTORE2 Tamper Shield
- */
+/** DeWEB: a page block pinned by a checked hash. */
 export function DeWebShieldIcon({ className = 'w-7 h-7' }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
-      <rect x="2" y="2" width="24" height="24" rx="7" fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="1.2" />
+      <path d="M6 3.5H17L22 8.5V24.5H6V3.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M17 3.5V8.5H22" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
       <path
-        d="M14 6.5L20 9.1V13.8C20 17.6 17.4 20.9 14 22C10.6 20.9 8 17.6 8 13.8V9.1L14 6.5Z"
-        fill="#0D6E52"
-      />
-      <path
-        d="M11.5 14L13.2 15.7L16.7 12.2"
-        stroke="#ECFDF5"
-        strokeWidth="1.65"
+        d="M10 16.2L12.8 19L18 13.2"
+        stroke="var(--accent)"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

@@ -9,3 +9,6 @@ coverage/
 dist/
 contracts/artifacts/
 deweb/dist/
+
+.vercel
+.env*
