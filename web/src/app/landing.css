@@ -82,8 +82,8 @@ html.dark .hl {
 
 /* Hero fades the die map out beneath the headline */
 .die-fade {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 86%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 86%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 82%);
 }
 
 /* Signal button */
