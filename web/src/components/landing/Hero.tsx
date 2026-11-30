@@ -5,11 +5,18 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { evaluateCompositeBIOS, packCompositeState } from '@circuits/index';
 import { BIOS, SCENARIOS } from './bios';
-import { DieMap } from './DieMap';
+import { HeroBackground, type HeroBgStyle } from './HeroShaders';
+
+const BG_OPTIONS: Array<{ id: HeroBgStyle; label: string }> = [
+  { id: 'wafer', label: 'Wafer shader' },
+  { id: 'monolith', label: 'Monolith relief' },
+  { id: 'manhattan', label: 'Manhattan bus' },
+];
 
 export function Hero() {
   // Default to scenario index 1 ("Proxy upgrade via DELEGATECALL") so visitors first see an attack blocked.
   const [selectedId, setSelectedId] = useState<string>(SCENARIOS[1].id);
+  const [bgStyle, setBgStyle] = useState<HeroBgStyle>('wafer');
 
   const sc = useMemo(
     () => SCENARIOS.find((s) => s.id === selectedId) ?? SCENARIOS[1],
@@ -20,6 +27,14 @@ export function Hero() {
     () => evaluateCompositeBIOS(BIOS, packCompositeState(sc.spent, sc.frozen), sc.params),
     [sc]
   );
+
+  const activeOutputIndex = useMemo(() => {
+    if (res.allowExec) return 0;
+    if (res.errDelegateCallBlocked) return 1;
+    if (res.errCapOrWhitelistViolation) return 2;
+    if (res.errQuorumNotMet) return 3;
+    return 4;
+  }, [res]);
 
   const reasons = useMemo(() => {
     const out: string[] = [];
@@ -35,12 +50,20 @@ export function Hero() {
       data-theme="dark"
       className="theme-scope relative min-h-[100dvh] overflow-hidden flex flex-col justify-end"
     >
-      {/* Live netlist die map spanning the full width */}
-      <div className="absolute inset-x-0 top-0 h-[46vh] md:h-[64vh] die-fade">
-        <DieMap
-          circuit={BIOS}
+      {/* Full-bleed WebGL shader or clean Manhattan EDA bus */}
+      <div
+        className={
+          bgStyle === 'manhattan'
+            ? 'absolute inset-x-0 top-0 h-[48vh] md:h-[62vh] die-fade pointer-events-none'
+            : 'absolute inset-0 pointer-events-none'
+        }
+      >
+        <HeroBackground
+          style={bgStyle}
+          allowExec={res.allowExec}
           signals={res.signals}
-          runKey={sc.id}
+          runKey={`${sc.id}-${bgStyle}`}
+          activeOutputIndex={activeOutputIndex}
           className="w-full h-full"
         />
       </div>
@@ -61,7 +84,7 @@ export function Hero() {
               Hijacked pages and stolen keys still can&apos;t move funds outside them.
             </p>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <Link
                 href="/deploy"
                 className="btn-signal h-[52px] px-6 rounded-[8px] text-[16px] font-semibold inline-flex items-center gap-2"
@@ -69,6 +92,33 @@ export function Hero() {
                 Deploy a vault
                 <ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" />
               </Link>
+
+              {/* Background style selector for comparing shader concepts */}
+              <div
+                role="radiogroup"
+                aria-label="Hero background style"
+                className="inline-flex border border-[var(--border-strong)] bg-[var(--surface)]/80 backdrop-blur-md p-0.5"
+              >
+                {BG_OPTIONS.map((opt) => {
+                  const active = opt.id === bgStyle;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setBgStyle(opt.id)}
+                      className={`h-9 px-3 text-[13px] font-medium cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[var(--signal)] text-[var(--signal-ink)]'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
