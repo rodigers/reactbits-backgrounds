@@ -41,7 +41,7 @@ export function Hero() {
       </div>
 
       {/* Bottom content layer */}
-      <div className="relative z-10 w-full max-w-[1240px] mx-auto px-5 sm:px-8 pt-[36vh] md:pt-[44vh] pb-12 md:pb-16">
+      <div className="relative z-10 w-full max-w-[1240px] mx-auto px-5 sm:px-8 pt-[20vh] sm:pt-[32vh] md:pt-[44vh] pb-10 sm:pb-12 md:pb-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 lg:gap-12">
           {/* Headline block */}
           <div className="min-w-0 flex-1">

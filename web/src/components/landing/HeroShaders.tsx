@@ -11,6 +11,7 @@ export function HeroBackground({ className }: { className?: string }) {
     >
       <GradientBlinds
         intro={false}
+        dpr={1.5}
         className="w-full h-full"
       />
 
