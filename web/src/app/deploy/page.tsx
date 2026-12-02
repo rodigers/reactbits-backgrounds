@@ -319,88 +319,60 @@ function DeployWizardInner() {
 
   return (
     <AppShell
-      title="Plan Activation & Vault Provisioning"
-      subtitle="Activate your SiliconSafe tier, bind your TAP-02 policy netlist, and deploy a real SiliconSafeVault on X Layer Mainnet."
+      title="Vault Provisioning"
+      subtitle="Configure your signer committee, bind the 392-gate TAP-02 policy circuit, and deploy on OKX X Layer."
     >
-      {/* Plan Entitlement & Discount Activation Banner */}
-      <div className="enterprise-card p-5 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-[var(--accent-border)]">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
-              Selected Plan: {planMeta.name} ({currentBilling === 'annual' ? 'Annual -20% + Launch Promo' : 'Monthly Launch Promo'})
-            </span>
-          </div>
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-display text-2xl font-bold text-[var(--ink)]">
-              {currentBilling === 'annual' ? planMeta.annual : planMeta.monthly}
-            </span>
-            <span className="text-xs text-[var(--ink-muted)] line-through">{planMeta.was}</span>
-            <span className="text-xs text-[var(--ink-secondary)]">
-              · Entitlements preloaded below ({planMeta.entitlements[0]})
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {(['starter', 'growth', 'institutional'] as PlanId[]).map((pid) => (
-            <button
-              key={pid}
-              type="button"
-              onClick={() => router.replace(`/deploy?plan=${pid}&billing=${currentBilling}`)}
-              className={`h-8 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
-                pid === currentPlanId
-                  ? 'bg-[var(--ink)] text-[var(--bg)] border-transparent'
-                  : 'bg-[var(--surface-inset)] text-[var(--ink-secondary)] border-[var(--border-subtle)] hover:text-[var(--ink)]'
-              }`}
-            >
-              {PLAN_DETAILS[pid].name}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Stepper Bar */}
-      <div className="enterprise-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 mb-6">
+      {/* Clean Minimalist Horizontal Stepper */}
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-7">
         {[
-          { num: 1, label: '1. Signer Committee', icon: Users },
-          { num: 2, label: '2. Policy Circuit Binding', icon: Cpu },
-          { num: 3, label: '3. Deploy to X Layer (196)', icon: Rocket },
-        ].map((item) => {
+          { num: 1, label: 'Signer Committee', icon: Users },
+          { num: 2, label: 'Policy Circuit', icon: Cpu },
+          { num: 3, label: 'Deploy to X Layer', icon: Rocket },
+        ].map((item, idx) => {
           const Icon = item.icon;
           const active = step === item.num;
           const done = step > item.num;
           return (
-            <button
-              key={item.num}
-              type="button"
-              onClick={() => setStep(item.num as 1 | 2 | 3)}
-              className={`flex-1 min-w-[180px] px-4 py-3 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
-                active
-                  ? 'bg-[var(--ink)] text-[var(--bg)] border-transparent'
-                  : done
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]'
-                    : 'bg-[var(--surface-inset)] text-[var(--ink-muted)] border-[var(--border-subtle)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <span
-                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                  active || done
-                    ? 'bg-[var(--accent)] text-white'
-                    : 'bg-[var(--surface)] border border-[var(--border-subtle)]'
+            <React.Fragment key={item.num}>
+              <button
+                type="button"
+                onClick={() => setStep(item.num as 1 | 2 | 3)}
+                className={`h-10 px-4 rounded-[10px] border text-[13px] font-medium inline-flex items-center gap-2.5 transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[var(--ink)] text-[var(--bg)] border-transparent'
+                    : done
+                      ? 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border-strong)]'
+                      : 'bg-[var(--surface)] text-[var(--ink-muted)] border-[var(--border-subtle)] hover:text-[var(--ink)]'
                 }`}
               >
-                {done ? <Check className="w-4 h-4" /> : <Icon className="w-4 h-4" />}
-              </span>
-              <span className="text-xs font-semibold">{item.label}</span>
-            </button>
+                <span
+                  className={`w-5 h-5 rounded-full text-[11px] font-semibold inline-flex items-center justify-center ${
+                    active
+                      ? 'bg-[var(--signal)] text-[#0a0d14]'
+                      : done
+                        ? 'bg-[var(--ink)] text-[var(--bg)]'
+                        : 'bg-[var(--surface-inset)] text-[var(--ink-muted)]'
+                  }`}
+                >
+                  {done ? <Check className="w-3 h-3" /> : item.num}
+                </span>
+                <Icon className="w-3.5 h-3.5 hidden sm:inline" aria-hidden="true" />
+                <span>{item.label}</span>
+              </button>
+              {idx < 2 && (
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block flex-1 max-w-12 h-px bg-[var(--border-strong)]"
+                />
+              )}
+            </React.Fragment>
           );
         })}
       </div>
 
       {/* Main Wizard Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 enterprise-card p-6 sm:p-8 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8 rounded-[14px] bg-[var(--surface)] border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6">
           {step === 1 && (
             <>
               <div>
@@ -794,88 +766,123 @@ function DeployWizardInner() {
           )}
         </div>
 
-        {/* Live Blueprint Sidebar */}
+        {/* Unified Obsidian Vault Summary & Plan Sidebar */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="enterprise-card p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Live Blueprint
-              </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent)]">
-                <ShieldCheck className="w-3.5 h-3.5" /> TAP-02 Valid
-              </span>
-            </div>
-
+          <div className="rounded-[14px] bg-[#0a0d14] text-[#edeff3] border border-white/[0.1] p-6 space-y-5">
+            {/* Compact tier switcher */}
             <div>
-              <div className="text-sm font-bold text-[var(--ink)]">{vaultName}</div>
-              <div className="text-xs text-[var(--ink-muted)] mt-0.5">
-                Threshold {numericThreshold}-of-{signers.length} · OKX X Layer (196)
+              <div className="flex items-center justify-between text-[12px] text-[#8993a5] mb-2">
+                <span>Selected tier</span>
+                <span className="inline-flex items-center gap-1 font-mono text-[#c6f24e]">
+                  <ShieldCheck className="w-3.5 h-3.5" /> TAP-02 Valid
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-[9px] bg-white/[0.05] border border-white/[0.08]">
+                {(['starter', 'growth', 'institutional'] as PlanId[]).map((pid) => (
+                  <button
+                    key={pid}
+                    type="button"
+                    onClick={() => router.replace(`/deploy?plan=${pid}&billing=${currentBilling}`)}
+                    className={`h-7 rounded-[6px] text-[11.5px] font-medium cursor-pointer transition-colors ${
+                      pid === currentPlanId
+                        ? 'bg-[#c6f24e] text-[#0a0d14] font-semibold'
+                        : 'text-[#8993a5] hover:text-[#edeff3]'
+                    }`}
+                  >
+                    {pid === 'starter' ? 'Starter' : pid === 'growth' ? 'Growth' : 'Desk'}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-3 rounded-lg bg-[var(--surface-inset)] border border-[var(--border-subtle)]">
-                <div className="text-[11px] text-[var(--ink-muted)]">Compiled Gates</div>
-                <div className="font-display font-bold text-[var(--ink)] mt-0.5">
-                  {compiledPolicy.gateCount} gates
+            <div className="flex items-baseline justify-between gap-2 pb-4 border-b border-white/[0.09]">
+              <div>
+                <div className="text-[15px] font-semibold text-[#edeff3]">{planMeta.name}</div>
+                <div className="text-[12px] text-[#8993a5]">
+                  {currentBilling === 'annual' ? 'Annual billing (-20%)' : 'Monthly billing'}
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-[var(--surface-inset)] border border-[var(--border-subtle)]">
-                <div className="text-[11px] text-[var(--ink-muted)]">Epoch Cap</div>
-                <div className="font-display font-bold text-[var(--ink)] mt-0.5">
-                  {epochCap} units
+              <div className="text-right">
+                <div className="font-display text-[22px] font-bold text-[#edeff3] leading-none tabular-nums">
+                  {currentBilling === 'annual' ? planMeta.annual : planMeta.monthly}
+                </div>
+                <div className="text-[11px] text-[#8993a5] line-through tabular-nums mt-0.5">
+                  {planMeta.was}
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2 text-[11px]">
-              <div className="font-semibold text-[var(--ink)]">Plan Entitlements ({planMeta.name}):</div>
-              <ul className="space-y-1 text-[var(--ink-secondary)]">
+            {/* Live Vault Specs */}
+            <div className="space-y-3">
+              <div>
+                <div className="text-[13px] font-semibold text-[#edeff3]">{vaultName}</div>
+                <div className="text-[12px] text-[#8993a5] mt-0.5">
+                  Threshold {numericThreshold}-of-{signers.length} · OKX X Layer (196)
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="p-3 rounded-[9px] bg-white/[0.04] border border-white/[0.08]">
+                  <div className="text-[11px] text-[#8993a5]">Compiled Gates</div>
+                  <div className="font-display font-bold text-[#edeff3] mt-0.5 tabular-nums">
+                    {compiledPolicy.gateCount} gates
+                  </div>
+                </div>
+                <div className="p-3 rounded-[9px] bg-white/[0.04] border border-white/[0.08]">
+                  <div className="text-[11px] text-[#8993a5]">Epoch Cap</div>
+                  <div className="font-display font-bold text-[#edeff3] mt-0.5 tabular-nums">
+                    {epochCap} units
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/[0.09] space-y-2 text-[12px]">
+              <ul className="space-y-1.5 text-[#b6bdca]">
                 {planMeta.entitlements.map((e) => (
-                  <li key={e} className="flex items-center gap-1.5">
-                    <Check className="w-3 h-3 text-[var(--accent)] shrink-0" />
+                  <li key={e} className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-[#c6f24e] shrink-0" />
                     <span>{e}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2 text-[11px] font-mono">
-              <div>
-                <div className="text-[var(--ink-muted)]">SiliconSafeFactory (Live Mainnet):</div>
+            <div className="pt-4 border-t border-white/[0.09] space-y-2 text-[11px] font-mono">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#8993a5]">Factory</span>
                 <a
                   href={`${XLAYER_EXPLORER}/address/${XLAYER_CONTRACTS.siliconSafeFactory}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[var(--accent)] hover:underline truncate block"
+                  className="text-[#c6f24e] hover:underline"
                 >
-                  {XLAYER_CONTRACTS.siliconSafeFactory}
+                  {XLAYER_CONTRACTS.siliconSafeFactory.slice(0, 8)}...{XLAYER_CONTRACTS.siliconSafeFactory.slice(-6)}
                 </a>
               </div>
-              <div>
-                <div className="text-[var(--ink-muted)]">Keccak256 Netlist Pin:</div>
-                <div className="text-[var(--ink)] truncate">{netlistKeccak}</div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#8993a5]">Netlist Pin</span>
+                <span className="text-[#edeff3]">{netlistKeccak.slice(0, 10)}...{netlistKeccak.slice(-6)}</span>
               </div>
-              <div>
-                <div className="text-[var(--ink-muted)]">Pinned DeWEB Mirror SHA-256:</div>
-                <div className="text-[var(--accent)] truncate">{DEWEB_MANIFEST_SHA256}</div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#8993a5]">DeWEB SHA</span>
+                <span className="text-[#b6bdca]">{DEWEB_MANIFEST_SHA256.slice(0, 10)}...{DEWEB_MANIFEST_SHA256.slice(-6)}</span>
               </div>
             </div>
           </div>
 
-          <div className="enterprise-card p-5 text-xs space-y-2.5">
-            <div className="font-semibold text-[var(--ink)]">Live Genesis Vault Already Deployed</div>
-            <p className="text-[var(--ink-secondary)] leading-relaxed">
-              Our verified Genesis SiliconSafeVault is already live on Chain 196 at{' '}
-              <code className="font-mono text-[var(--accent)]">
-                {XLAYER_CONTRACTS.genesisVault.slice(0, 12)}...
-              </code>
-              .
+          <Link
+            href="/vault"
+            className="block rounded-[12px] bg-[var(--surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] p-4 text-xs transition-colors"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[var(--ink)]">Inspect Live Genesis Vault</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+            </div>
+            <p className="text-[var(--ink-muted)] mt-1 font-mono text-[11px]">
+              Chain 196 · {XLAYER_CONTRACTS.genesisVault.slice(0, 14)}...
             </p>
-            <Link href="/vault" className="text-[var(--accent)] font-semibold hover:underline inline-block">
-              Inspect Live Genesis Vault →
-            </Link>
-          </div>
+          </Link>
         </div>
       </div>
     </AppShell>
