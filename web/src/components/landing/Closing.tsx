@@ -58,15 +58,9 @@ export function Closing() {
           className="pointer-events-none select-none absolute -right-24 top-1/2 -translate-y-1/2 w-[380px] h-[380px] md:w-[560px] md:h-[560px]"
           style={{ color: 'rgba(10, 13, 20, 0.08)' }}
         >
-          <path
-            d="M9 3.5H27.5V28.5H4.5V8L9 3.5Z"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path d="M10.5 11H16a5 5 0 0 1 0 10H10.5V11Z" fill="currentColor" />
-          <path d="M4.5 13.5H10.5M4.5 18.5H10.5" stroke="currentColor" strokeWidth="2" />
-          <circle cx="23" cy="16" r="2.4" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M9.5 4H27V10.5H12.5V14.5H5V8.5L9.5 4Z" fill="currentColor" />
+          <path d="M22.5 28H5V21.5H19.5V17.5H27V23.5L22.5 28Z" fill="currentColor" />
+          <rect x="13.5" y="13.5" width="5" height="5" fill="currentColor" />
         </svg>
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">

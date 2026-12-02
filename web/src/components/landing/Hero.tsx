@@ -5,20 +5,11 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { evaluateCompositeBIOS, packCompositeState } from '@circuits/index';
 import { BIOS, SCENARIOS } from './bios';
-import { HeroBackground, type HeroBgStyle } from './HeroShaders';
-
-const BG_OPTIONS: Array<{ id: HeroBgStyle; label: string }> = [
-  { id: 'ascii', label: 'Gradient ASCII' },
-  { id: 'waves', label: 'Gradient Waves' },
-  { id: 'grainient', label: 'Grainient' },
-  { id: 'blinds', label: 'Gradient Blinds' },
-  { id: 'rays', label: 'Light Rays' },
-];
+import { HeroBackground } from './HeroShaders';
 
 export function Hero() {
   // Default to scenario index 1 ("Proxy upgrade via DELEGATECALL") so visitors first see an attack blocked.
   const [selectedId, setSelectedId] = useState<string>(SCENARIOS[1].id);
-  const [bgStyle, setBgStyle] = useState<HeroBgStyle>('ascii');
 
   const sc = useMemo(
     () => SCENARIOS.find((s) => s.id === selectedId) ?? SCENARIOS[1],
@@ -44,9 +35,9 @@ export function Hero() {
       data-theme="dark"
       className="theme-scope relative min-h-[100dvh] overflow-hidden flex flex-col justify-end"
     >
-      {/* Full-bleed ReactBits WebGL background */}
+      {/* Full-bleed ReactBits GradientBlinds WebGL background */}
       <div className="absolute inset-0">
-        <HeroBackground style={bgStyle} />
+        <HeroBackground />
       </div>
 
       {/* Bottom content layer */}
@@ -65,41 +56,14 @@ export function Hero() {
               Hijacked pages and stolen keys still can&apos;t move funds outside them.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8">
               <Link
                 href="/deploy"
-                className="btn-signal h-[52px] px-6 rounded-[8px] text-[16px] font-semibold inline-flex items-center gap-2 shrink-0"
+                className="btn-signal h-[52px] px-6 rounded-[8px] text-[16px] font-semibold inline-flex items-center gap-2"
               >
                 Deploy a vault
                 <ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" />
               </Link>
-
-              {/* ReactBits Background Studio style switcher */}
-              <div
-                role="radiogroup"
-                aria-label="ReactBits hero background"
-                className="inline-flex flex-wrap border border-[var(--border-strong)] bg-[rgba(7,9,13,0.78)] backdrop-blur-md p-0.5 rounded-[8px]"
-              >
-                {BG_OPTIONS.map((opt) => {
-                  const active = opt.id === bgStyle;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setBgStyle(opt.id)}
-                      className={`h-9 px-3 rounded-[6px] text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-[var(--signal)] text-[var(--signal-ink)]'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </div>
 
