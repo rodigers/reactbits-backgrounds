@@ -54,7 +54,7 @@ const ROWS: MatrixRow[] = [
   },
   {
     capability: 'Price',
-    siliconsafe: { kind: 'text', text: 'From $39 a month' },
+    siliconsafe: { kind: 'text', text: 'From $19 a month' },
     safe: { kind: 'text', text: 'Free app, you assemble the security' },
     mpc: { kind: 'text', text: 'Contract pricing' },
   },

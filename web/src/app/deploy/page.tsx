@@ -50,9 +50,9 @@ const PLAN_DETAILS: Record<
 > = {
   starter: {
     name: 'Starter DAO',
-    monthly: '$49/mo',
-    annual: '$39/mo',
-    was: '$79/mo',
+    monthly: '$24/mo',
+    annual: '$19/mo',
+    was: '$39/mo',
     defaultEpochCap: 60,
     defaultThreshold: '2-of-5',
     entitlements: [
@@ -64,9 +64,9 @@ const PLAN_DETAILS: Record<
   },
   growth: {
     name: 'Growth Treasury',
-    monthly: '$149/mo',
-    annual: '$119/mo',
-    was: '$199/mo',
+    monthly: '$49/mo',
+    annual: '$39/mo',
+    was: '$79/mo',
     defaultEpochCap: 140,
     defaultThreshold: '3-of-5',
     entitlements: [
@@ -78,9 +78,9 @@ const PLAN_DETAILS: Record<
   },
   institutional: {
     name: 'Institutional Desk',
-    monthly: '$399/mo',
-    annual: '$319/mo',
-    was: '$599/mo',
+    monthly: '$69/mo',
+    annual: '$55/mo',
+    was: '$99/mo',
     defaultEpochCap: 220,
     defaultThreshold: '3-of-5',
     entitlements: [
