@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
 import { SiliconSafeBrand } from '@/components/MarketingNavbar';
 import { XLAYER_CONTRACTS, XLAYER_EXPLORER } from '@/lib/xlayer';
 
@@ -13,19 +13,31 @@ function shortHex(hex: string, head = 8, tail = 6): string {
 }
 
 const ONCHAIN_LINKS = [
-  { label: 'SiliconSafeFactory', address: XLAYER_CONTRACTS.siliconSafeFactory },
-  { label: 'Genesis vault', address: XLAYER_CONTRACTS.genesisVault },
-  { label: 'SiteRegistry', address: XLAYER_CONTRACTS.siteRegistry },
-  { label: 'DeWebHub', address: XLAYER_CONTRACTS.deWebHub },
+  { label: 'SiliconSafeFactory', role: 'Vault factory', address: XLAYER_CONTRACTS.siliconSafeFactory },
+  { label: 'Genesis vault', role: 'Reference vault', address: XLAYER_CONTRACTS.genesisVault },
+  { label: 'SiteRegistry', role: 'DeWEB storage', address: XLAYER_CONTRACTS.siteRegistry },
+  { label: 'DeWebHub', role: 'TapeSend relay', address: XLAYER_CONTRACTS.deWebHub },
 ];
 
 export function Closing() {
   const [copiedKey, setCopiedKey] = useState<'bios' | 'deweb' | null>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
 
   const copyHash = (key: 'bios' | 'deweb', value: string) => {
     navigator.clipboard?.writeText(value).catch(() => undefined);
     setCopiedKey(key);
     window.setTimeout(() => setCopiedKey((cur) => (cur === key ? null : cur)), 1600);
+  };
+
+  const onWordmarkMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = wordmarkRef.current?.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
+    setSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
   };
 
   const scrollToTop = () => {
@@ -39,7 +51,6 @@ export function Closing() {
         className="relative overflow-hidden py-24 md:py-36"
         style={{ background: 'var(--signal)', color: '#0a0d14' }}
       >
-        {/* Oversized NAND die mark cropped off the right edge */}
         <svg
           aria-hidden="true"
           viewBox="0 0 32 32"
@@ -81,125 +92,123 @@ export function Closing() {
         </div>
       </section>
 
-      {/* Architectural dark stage footer */}
+      {/* Modern elevated dark SaaS footer */}
       <footer
         data-theme="dark"
-        className="theme-scope relative overflow-hidden border-t border-[var(--border-subtle)] pt-16 md:pt-20 pb-0"
+        className="theme-scope relative overflow-hidden pt-16 md:pt-24 pb-0"
+        style={{ background: '#05070a' }}
       >
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          {/* Top bar: Brand + live hardware pin-out strip + back to top */}
-          <div className="pb-12 border-b border-[var(--border-strong)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="flex items-center justify-between gap-6">
-              <Link href="/" aria-label="SiliconSafe home" className="shrink-0">
-                <SiliconSafeBrand />
-              </Link>
-              <button
-                type="button"
-                onClick={scrollToTop}
-                className="lg:hidden h-10 px-3.5 border border-[var(--border-strong)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--ink-muted)] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              >
-                Top
-                <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            </div>
+        {/* Soft horizon aurora glow behind the footer */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px]"
+          style={{
+            background:
+              'radial-gradient(68% 60% at 50% 100%, rgba(198, 242, 78, 0.14) 0%, rgba(15, 118, 110, 0.08) 42%, rgba(5, 7, 10, 0) 76%)',
+          }}
+        />
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-0 lg:divide-x lg:divide-[var(--border-subtle)]">
-              <div className="lg:pr-8">
-                <p className="text-[13px] text-[var(--ink-muted)]">Settlement chain</p>
-                <p className="mt-1 text-[15px] font-medium text-[var(--ink)] num">
-                  OKX X Layer (ID 196)
+        <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">
+          {/* Elevated glass command panel */}
+          <div className="rounded-[14px] border border-white/[0.1] bg-white/[0.03] backdrop-blur-md p-6 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-6">
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link href="/" aria-label="SiliconSafe home">
+                    <SiliconSafeBrand />
+                  </Link>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-1 text-[13px] text-[var(--ink-secondary)]">
+                    <span
+                      aria-hidden="true"
+                      className="w-2 h-2 rounded-full"
+                      style={{ background: 'var(--signal)', boxShadow: '0 0 10px var(--signal)' }}
+                    />
+                    OKX X Layer · Chain 196
+                  </span>
+                </div>
+
+                <p className="mt-5 text-[18px] leading-[1.55] text-[var(--ink)] max-w-[44ch]">
+                  Custody rules compiled into a 392-gate silicon netlist. Zero upgrade backdoors,
+                  zero trusted relays.
                 </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/deploy"
+                    className="btn-signal h-11 px-5 rounded-[8px] text-[15px] font-semibold inline-flex items-center gap-1.5"
+                  >
+                    Launch vault studio
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/audit"
+                    className="h-11 px-5 rounded-[8px] border border-white/[0.14] bg-white/[0.04] hover:bg-white/[0.08] text-[15px] font-medium text-[var(--ink)] inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Terminal className="w-4 h-4 text-[var(--signal)]" aria-hidden="true" />
+                    Audit console
+                  </Link>
+                </div>
               </div>
 
-              <div className="lg:px-8">
-                <p className="text-[13px] text-[var(--ink-muted)]">Pinned policy netlist</p>
+              {/* Cryptographic attestation readout */}
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <button
                   type="button"
                   onClick={() => copyHash('bios', XLAYER_CONTRACTS.biosKeccak256)}
                   title={XLAYER_CONTRACTS.biosKeccak256}
-                  className="mt-1 inline-flex items-center gap-2 font-mono text-[13px] text-[var(--ink)] hover:text-[var(--accent)] cursor-pointer transition-colors"
+                  className="group text-left rounded-[10px] border border-white/[0.09] hover:border-[rgba(198,242,78,0.45)] bg-[#080b11]/90 p-4 cursor-pointer transition-colors"
                 >
-                  <span>{shortHex(XLAYER_CONTRACTS.biosKeccak256)}</span>
-                  {copiedKey === 'bios' ? (
-                    <Check className="w-3.5 h-3.5 text-[var(--signal)]" aria-hidden="true" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-
-              <div className="lg:pl-8 flex items-center justify-between gap-6">
-                <div>
-                  <p className="text-[13px] text-[var(--ink-muted)]">DeWEB shell SHA-256</p>
-                  <button
-                    type="button"
-                    onClick={() => copyHash('deweb', DEWEB_SHA256)}
-                    title={DEWEB_SHA256}
-                    className="mt-1 inline-flex items-center gap-2 font-mono text-[13px] text-[var(--ink)] hover:text-[var(--accent)] cursor-pointer transition-colors"
-                  >
-                    <span>{shortHex(DEWEB_SHA256)}</span>
-                    {copiedKey === 'deweb' ? (
+                  <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--ink-muted)]">
+                    <span>BIOS netlist keccak256</span>
+                    {copiedKey === 'bios' ? (
                       <Check className="w-3.5 h-3.5 text-[var(--signal)]" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5 group-hover:text-[var(--ink)] transition-colors" aria-hidden="true" />
                     )}
-                  </button>
-                </div>
+                  </div>
+                  <p className="mt-2 font-mono text-[13px] text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors">
+                    {shortHex(XLAYER_CONTRACTS.biosKeccak256, 10, 8)}
+                  </p>
+                  <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
+                    {copiedKey === 'bios' ? 'Copied full hash' : 'Click to copy full digest'}
+                  </p>
+                </button>
 
                 <button
                   type="button"
-                  onClick={scrollToTop}
-                  aria-label="Back to top"
-                  className="hidden lg:inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--signal)] cursor-pointer transition-colors"
+                  onClick={() => copyHash('deweb', DEWEB_SHA256)}
+                  title={DEWEB_SHA256}
+                  className="group text-left rounded-[10px] border border-white/[0.09] hover:border-[rgba(198,242,78,0.45)] bg-[#080b11]/90 p-4 cursor-pointer transition-colors"
                 >
-                  <ArrowUp className="w-4 h-4" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--ink-muted)]">
+                    <span>DeWEB shell SHA-256</span>
+                    {copiedKey === 'deweb' ? (
+                      <Check className="w-3.5 h-3.5 text-[var(--signal)]" aria-hidden="true" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 group-hover:text-[var(--ink)] transition-colors" aria-hidden="true" />
+                    )}
+                  </div>
+                  <p className="mt-2 font-mono text-[13px] text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors">
+                    {shortHex(DEWEB_SHA256, 10, 8)}
+                  </p>
+                  <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
+                    {copiedKey === 'deweb' ? 'Copied full hash' : '13,608 B · Zero-CDN'}
+                  </p>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Main editorial grid with hairline dividers */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 border-b border-[var(--border-subtle)]">
-            {/* Statement + die readout */}
-            <div className="sm:col-span-2 lg:col-span-4 py-10 lg:py-12 lg:pr-10 lg:border-r lg:border-[var(--border-subtle)] flex flex-col justify-between gap-8">
-              <div>
-                <p className="text-[18px] leading-[1.5] text-[var(--ink)] max-w-[34ch]">
-                  Treasury custody enforced by a 392-gate logic circuit on OKX X Layer, powered
-                  by TapeOut.
-                </p>
-                <p className="mt-3 text-[15px] leading-[1.5] text-[var(--ink-muted)] max-w-[34ch]">
-                  Every rule is compiled once, hashed into the vault, and reproducible in any
-                  browser.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-5 text-[15px]">
-                <Link
-                  href="/deploy"
-                  className="inline-flex items-center gap-1.5 font-medium text-[var(--signal)] hover:underline"
-                >
-                  Deploy a vault
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/audit"
-                  className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
-                >
-                  Run live audit
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Product */}
-            <div className="py-8 lg:py-12 lg:px-8 border-t sm:border-t-0 lg:col-span-2 lg:border-r lg:border-[var(--border-subtle)]">
+          {/* Navigation + interactive on-chain contract chips */}
+          <div className="mt-14 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-white/[0.08]">
+            <div className="lg:col-span-3">
               <h3 className="text-[13px] font-medium text-[var(--ink-muted)]">Product</h3>
               <ul className="mt-4 space-y-3 text-[15px]">
                 {[
                   ['/deploy', 'Deploy a vault'],
-                  ['/vault', 'Vault'],
+                  ['/vault', 'Vault terminal'],
                   ['/circuits', 'Policy circuits'],
-                  ['/tapesend', 'TapeSend'],
+                  ['/tapesend', 'TapeSend E2E'],
                   ['/deweb', 'DeWEB mirror'],
                 ].map(([href, label]) => (
                   <li key={href}>
@@ -207,38 +216,31 @@ export function Closing() {
                       href={href}
                       className="group inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
                     >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] opacity-0 group-hover:opacity-100 transition-opacity" />
                       <span>{label}</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform]"
-                        aria-hidden="true"
-                      />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Verify */}
-            <div className="py-8 lg:py-12 lg:px-8 border-t sm:border-t-0 lg:col-span-2 lg:border-r lg:border-[var(--border-subtle)]">
-              <h3 className="text-[13px] font-medium text-[var(--ink-muted)]">Verify</h3>
+            <div className="lg:col-span-3">
+              <h3 className="text-[13px] font-medium text-[var(--ink-muted)]">Verification & API</h3>
               <ul className="mt-4 space-y-3 text-[15px]">
                 <li>
                   <Link
                     href="/audit"
                     className="group inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
                   >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     <span>Audit console</span>
-                    <ArrowUpRight
-                      className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform]"
-                      aria-hidden="true"
-                    />
                   </Link>
                 </li>
                 {[
-                  ['/api/openapi.json', 'OpenAPI 3.1'],
-                  ['/api/judge/manifest', 'Manifest'],
+                  ['/api/openapi.json', 'OpenAPI 3.1 spec'],
+                  ['/api/judge/manifest', 'Live manifest'],
                   ['/llms.txt', 'llms.txt'],
-                  ['https://github.com/hosein-ul/siliconsafe', 'GitHub'],
+                  ['https://github.com/hosein-ul/siliconsafe', 'GitHub repository'],
                 ].map(([href, label]) => (
                   <li key={href}>
                     <a
@@ -247,65 +249,84 @@ export function Closing() {
                       rel="noreferrer"
                       className="group inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
                     >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] opacity-0 group-hover:opacity-100 transition-opacity" />
                       <span>{label}</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform]"
-                        aria-hidden="true"
-                      />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--signal)] transition-colors" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* On-chain addresses */}
-            <div className="sm:col-span-2 lg:col-span-4 py-8 lg:py-12 lg:pl-8 border-t lg:border-t-0 border-[var(--border-subtle)]">
+            <div className="sm:col-span-2 lg:col-span-6">
               <h3 className="text-[13px] font-medium text-[var(--ink-muted)]">
-                On-chain contracts (OKLink)
+                Deployed contracts on X Layer (OKLink)
               </h3>
-              <ul className="mt-4 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {ONCHAIN_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={`${XLAYER_EXPLORER}/address/${item.address}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      title={item.address}
-                      className="group py-2.5 flex items-center justify-between gap-4 text-[15px]"
-                    >
-                      <span className="text-[var(--ink-secondary)] group-hover:text-[var(--ink)] transition-colors">
+                  <a
+                    key={item.label}
+                    href={`${XLAYER_EXPLORER}/address/${item.address}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={item.address}
+                    className="group rounded-[10px] border border-white/[0.08] hover:border-[rgba(198,242,78,0.4)] bg-white/[0.025] hover:bg-white/[0.05] px-4 py-3.5 flex items-center justify-between gap-3 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[15px] font-medium text-[var(--ink)] truncate">
                         {item.label}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-[var(--ink-muted)] group-hover:text-[var(--accent)] transition-colors">
+                      </p>
+                      <p className="mt-0.5 font-mono text-[13px] text-[var(--ink-muted)] group-hover:text-[var(--signal)] transition-colors">
                         {shortHex(item.address, 6, 4)}
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </span>
-                    </a>
-                  </li>
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--signal)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,transform]"
+                      aria-hidden="true"
+                    />
+                  </a>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
 
-          {/* Legal & status row */}
+          {/* Bottom meta bar */}
           <div className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] leading-[1.5] text-[var(--ink-muted)]">
             <p>
               Built for the X Layer TapeOut Accelerate hackathon. Contracts are deployed on X
               Layer mainnet; see the README for the honest deployment status.
             </p>
-            <p className="shrink-0 font-mono text-[13px] text-[var(--ink-muted)]">
-              TAP-02 · CompositeTreasuryBIOS
-            </p>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="self-start sm:self-auto shrink-0 h-9 px-3.5 rounded-[8px] border border-white/[0.12] hover:border-[rgba(198,242,78,0.45)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              Back to top
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
-        {/* Monumental architectural baseline wordmark */}
+        {/* Interactive radial-spotlight monumental wordmark */}
         <div
+          ref={wordmarkRef}
+          onPointerMove={onWordmarkMove}
+          onPointerLeave={() => setSpot((s) => ({ ...s, active: false }))}
           aria-hidden="true"
-          className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-2 overflow-hidden select-none"
+          className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8 pt-2 overflow-hidden select-none"
         >
-          <p className="font-display font-extrabold text-[clamp(3.6rem,15.5vw,13.2rem)] tracking-[-0.055em] leading-[0.78] text-[rgba(237,239,243,0.065)] whitespace-nowrap -mb-[0.12em]">
-            SiliconSafe<span className="text-[rgba(198,242,78,0.6)]">.</span>
+          <p
+            className="font-display font-extrabold text-[clamp(3.6rem,15.5vw,13.2rem)] tracking-[-0.055em] leading-[0.8] whitespace-nowrap -mb-[0.14em]"
+            style={{
+              backgroundImage: spot.active
+                ? `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(198,242,78,0.85) 0%, rgba(237,239,243,0.28) 45%, rgba(237,239,243,0.08) 100%)`
+                : 'linear-gradient(180deg, rgba(237,239,243,0.22) 0%, rgba(198,242,78,0.16) 55%, rgba(237,239,243,0.03) 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
+          >
+            SiliconSafe.
           </p>
         </div>
       </footer>

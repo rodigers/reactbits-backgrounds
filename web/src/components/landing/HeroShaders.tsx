@@ -1,123 +1,88 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import {
-  GodRays,
-  GrainGradient,
-  MeshGradient,
-  Warp,
-} from '@paper-design/shaders-react';
+import React from 'react';
+import LightRays from '@/components/reactbits/LightRays';
+import Aurora from '@/components/reactbits/Aurora';
+import DarkVeil from '@/components/reactbits/DarkVeil';
 
-export type HeroBgStyle = 'mesh' | 'silk' | 'rays' | 'grain';
+export type HeroBgStyle = 'rays' | 'aurora' | 'veil';
 
 interface HeroBackgroundProps {
   style: HeroBgStyle;
-  allowExec: boolean;
   className?: string;
 }
 
-export function HeroBackground({ style, allowExec, className }: HeroBackgroundProps) {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  const commonStyle: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    position: 'absolute',
-    inset: 0,
-  };
-
+export function HeroBackground({ style, className }: HeroBackgroundProps) {
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-[#07090d] ${className ?? ''}`} aria-hidden="true">
-      {style === 'mesh' && (
-        <MeshGradient
-          style={commonStyle}
-          speed={reduced ? 0 : 0.45}
-          colors={
-            allowExec
-              ? ['#07090d', '#0d1b2a', '#1b3b1e', '#c6f24e']
-              : ['#07090d', '#111827', '#3a1414', '#ff6b57']
-          }
-          distortion={0.85}
-          swirl={0.22}
-          grainMixer={0.05}
-          grainOverlay={0.06}
-        />
-      )}
-
-      {style === 'silk' && (
-        <Warp
-          style={commonStyle}
-          speed={reduced ? 0 : 0.4}
-          colors={
-            allowExec
-              ? ['#07090d', '#141c2b', '#223824', '#c6f24e']
-              : ['#07090d', '#161b28', '#331718', '#e85d4a']
-          }
-          proportion={0.42}
-          softness={1}
-          distortion={0.24}
-          swirl={0.82}
-          swirlIterations={8}
-          shape="edge"
-          shapeScale={0.55}
-          scale={1.15}
-        />
-      )}
-
+    <div
+      className={`relative w-full h-full overflow-hidden bg-[#07090d] ${className ?? ''}`}
+      aria-hidden="true"
+    >
       {style === 'rays' && (
-        <GodRays
-          style={commonStyle}
-          speed={reduced ? 0 : 0.55}
-          colorBack="#07090d"
-          colorBloom={allowExec ? '#3d5a12' : '#5e1a14'}
-          colors={
-            allowExec
-              ? ['#0f172a', '#2430e488', '#c6f24ecc', '#eef5d3']
-              : ['#0f172a', '#7f1d1d99', '#ff6b57cc', '#ffd2c9']
-          }
-          offsetX={0.28}
-          offsetY={-0.62}
-          density={0.34}
-          spotty={0.3}
-          midIntensity={0.45}
-          midSize={0.22}
-          intensity={0.78}
-          bloom={0.45}
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#c6f24e"
+          raysSpeed={0.75}
+          lightSpread={0.85}
+          rayLength={2.1}
+          rayDensity={1.2}
+          raySharpness={0.38}
+          glow={0.85}
+          haze={0.32}
+          atmosphere={0.55}
+          intensity={1.55}
+          followMouse
+          mouseInfluence={0.16}
+          noiseAmount={0.04}
+          distortion={0.08}
+          intro={false}
+          className="w-full h-full"
         />
       )}
 
-      {style === 'grain' && (
-        <GrainGradient
-          style={commonStyle}
-          speed={reduced ? 0 : 0.5}
-          colorBack="#07090d"
-          colors={
-            allowExec
-              ? ['#142033', '#1f3d28', '#c6f24e']
-              : ['#171c2b', '#421818', '#ff6b57']
-          }
-          softness={0.75}
-          intensity={0.44}
-          noise={0.36}
-          shape="wave"
-          scale={1.1}
+      {style === 'aurora' && (
+        <Aurora
+          colorStops={['#0d9488', '#c6f24e', '#1d4ed8']}
+          amplitude={1.0}
+          blend={0.58}
+          speed={0.65}
+          height={0.6}
+          scale={1.05}
+          glow={0.55}
+          brightness={0.78}
+          layers={3}
+          direction="top"
+          mouseInteraction
+          intro={false}
+          className="w-full h-full"
         />
       )}
 
-      {/* Atmospheric contrast veil so bottom typography and right scenario list always hit AA+ */}
+      {style === 'veil' && (
+        <DarkVeil
+          color="#c6f24e"
+          speed={0.6}
+          scale={1.05}
+          flow={0.85}
+          warp={0.45}
+          brightness={1.35}
+          sheen={0.88}
+          glow={0.6}
+          grain={0.03}
+          fade={0.22}
+          mouseInteraction
+          mouseStrength={0.5}
+          intro={false}
+          className="w-full h-full"
+        />
+      )}
+
+      {/* Top nav + bottom headline readability scrim while preserving vibrant mid-stage shader */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to top, rgba(7,9,13,0.92) 0%, rgba(7,9,13,0.56) 44%, rgba(7,9,13,0.22) 100%)',
+            'linear-gradient(to bottom, rgba(7,9,13,0.52) 0%, rgba(7,9,13,0) 18%, rgba(7,9,13,0) 56%, rgba(7,9,13,0.88) 100%)',
         }}
       />
     </div>

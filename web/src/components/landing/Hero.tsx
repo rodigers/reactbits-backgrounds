@@ -8,16 +8,15 @@ import { BIOS, SCENARIOS } from './bios';
 import { HeroBackground, type HeroBgStyle } from './HeroShaders';
 
 const BG_OPTIONS: Array<{ id: HeroBgStyle; label: string }> = [
-  { id: 'mesh', label: 'Mesh fluid' },
-  { id: 'silk', label: 'Silk warp' },
-  { id: 'rays', label: 'God rays' },
-  { id: 'grain', label: 'Grain aurora' },
+  { id: 'rays', label: 'Light Rays' },
+  { id: 'aurora', label: 'Aurora' },
+  { id: 'veil', label: 'Dark Veil' },
 ];
 
 export function Hero() {
   // Default to scenario index 1 ("Proxy upgrade via DELEGATECALL") so visitors first see an attack blocked.
   const [selectedId, setSelectedId] = useState<string>(SCENARIOS[1].id);
-  const [bgStyle, setBgStyle] = useState<HeroBgStyle>('silk');
+  const [bgStyle, setBgStyle] = useState<HeroBgStyle>('rays');
 
   const sc = useMemo(
     () => SCENARIOS.find((s) => s.id === selectedId) ?? SCENARIOS[1],
@@ -43,9 +42,9 @@ export function Hero() {
       data-theme="dark"
       className="theme-scope relative min-h-[100dvh] overflow-hidden flex flex-col justify-end"
     >
-      {/* Full-bleed WebGL Paper Shader background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <HeroBackground style={bgStyle} allowExec={res.allowExec} />
+      {/* Full-bleed ReactBits WebGL background */}
+      <div className="absolute inset-0">
+        <HeroBackground style={bgStyle} />
       </div>
 
       {/* Bottom content layer */}
@@ -73,11 +72,11 @@ export function Hero() {
                 <ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" />
               </Link>
 
-              {/* Shader switcher */}
+              {/* ReactBits background switcher */}
               <div
                 role="radiogroup"
-                aria-label="Hero shader style"
-                className="inline-flex flex-wrap border border-[var(--border-strong)] bg-[rgba(7,9,13,0.72)] backdrop-blur-md p-0.5"
+                aria-label="ReactBits hero background"
+                className="inline-flex border border-[var(--border-strong)] bg-[rgba(7,9,13,0.72)] backdrop-blur-md p-0.5 rounded-[8px]"
               >
                 {BG_OPTIONS.map((opt) => {
                   const active = opt.id === bgStyle;
@@ -88,7 +87,7 @@ export function Hero() {
                       role="radio"
                       aria-checked={active}
                       onClick={() => setBgStyle(opt.id)}
-                      className={`h-9 px-3 text-[13px] font-medium cursor-pointer transition-colors ${
+                      className={`h-9 px-3.5 rounded-[6px] text-[13px] font-medium cursor-pointer transition-colors ${
                         active
                           ? 'bg-[var(--signal)] text-[var(--signal-ink)]'
                           : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
