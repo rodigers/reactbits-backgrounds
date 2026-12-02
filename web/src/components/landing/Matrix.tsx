@@ -1,6 +1,20 @@
 import React from 'react';
+import {
+  BadgeDollarSign,
+  Check,
+  Code2,
+  Cpu,
+  Gauge,
+  KeyRound,
+  Lock,
+  Minus,
+  ShieldCheck,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
+import { SiliconSafeMark } from '@/components/BrandIcons';
 
-type StatusKind = 'full-primary' | 'full' | 'partial' | 'none' | 'na' | 'text';
+type StatusKind = 'yes' | 'partial' | 'no' | 'na' | 'text';
 
 interface Cell {
   kind: StatusKind;
@@ -9,6 +23,7 @@ interface Cell {
 }
 
 interface MatrixRow {
+  icon: LucideIcon;
   capability: string;
   siliconsafe: Cell;
   safe: Cell;
@@ -17,42 +32,49 @@ interface MatrixRow {
 
 const ROWS: MatrixRow[] = [
   {
+    icon: ShieldCheck,
     capability: 'Signing page integrity',
-    siliconsafe: { kind: 'full-primary', sr: 'Yes', text: 'Pinned by SHA-256 on-chain' },
-    safe: { kind: 'none', sr: 'No', text: 'Hosted web app' },
-    mpc: { kind: 'none', sr: 'No', text: 'Vendor console' },
+    siliconsafe: { kind: 'yes', sr: 'Yes', text: 'Pinned by SHA-256 on-chain' },
+    safe: { kind: 'no', sr: 'No', text: 'Hosted web app' },
+    mpc: { kind: 'no', sr: 'No', text: 'Vendor console' },
   },
   {
+    icon: Code2,
     capability: 'delegatecall to arbitrary code',
-    siliconsafe: { kind: 'full-primary', sr: 'Yes', text: 'Blocked by the circuit' },
+    siliconsafe: { kind: 'yes', sr: 'Yes', text: 'Blocked by the circuit' },
     safe: { kind: 'partial', sr: 'Partly', text: 'Allowed unless a guard is added' },
     mpc: { kind: 'na', sr: 'Not applicable', text: 'Off-chain signing' },
   },
   {
+    icon: Gauge,
     capability: 'Spending ceiling per epoch',
-    siliconsafe: { kind: 'full-primary', sr: 'Yes', text: 'Stateful register in the circuit' },
+    siliconsafe: { kind: 'yes', sr: 'Yes', text: 'Stateful register in the circuit' },
     safe: { kind: 'partial', sr: 'Partly', text: 'Allowance module (upgradeable software)' },
     mpc: { kind: 'partial', sr: 'Partly', text: 'Vendor-managed rules' },
   },
   {
+    icon: Lock,
     capability: 'Private signer coordination',
-    siliconsafe: { kind: 'full-primary', sr: 'Yes', text: 'End-to-end encrypted, on-chain' },
+    siliconsafe: { kind: 'yes', sr: 'Yes', text: 'End-to-end encrypted, on-chain' },
     safe: { kind: 'partial', sr: 'Partly', text: 'Hosted transaction service by default' },
-    mpc: { kind: 'none', sr: 'No', text: 'Vendor server queue' },
+    mpc: { kind: 'no', sr: 'No', text: 'Vendor server queue' },
   },
   {
+    icon: Cpu,
     capability: 'Who can change the rules later',
-    siliconsafe: { kind: 'full-primary', sr: 'Yes', text: 'Nobody, the policy is a pinned circuit' },
+    siliconsafe: { kind: 'yes', sr: 'Yes', text: 'Nobody, the policy is a pinned circuit' },
     safe: { kind: 'partial', sr: 'Partly', text: 'Owners, through modules and guards' },
-    mpc: { kind: 'none', sr: 'No', text: 'The vendor' },
+    mpc: { kind: 'no', sr: 'No', text: 'The vendor' },
   },
   {
+    icon: KeyRound,
     capability: 'Custody',
-    siliconsafe: { kind: 'full-primary', sr: 'Yes', text: 'Self-custody on X Layer' },
-    safe: { kind: 'full', sr: 'Yes', text: 'Self-custody' },
+    siliconsafe: { kind: 'yes', sr: 'Yes', text: 'Self-custody on X Layer' },
+    safe: { kind: 'yes', sr: 'Yes', text: 'Self-custody' },
     mpc: { kind: 'partial', sr: 'Partly', text: 'Shared with the vendor' },
   },
   {
+    icon: BadgeDollarSign,
     capability: 'Price',
     siliconsafe: { kind: 'text', text: 'From $19 a month' },
     safe: { kind: 'text', text: 'Free app, you assemble the security' },
@@ -60,69 +82,69 @@ const ROWS: MatrixRow[] = [
   },
 ];
 
-export function StatusSquare({ kind }: { kind: StatusKind }) {
+function StatusIcon({ kind, featured }: { kind: StatusKind; featured?: boolean }) {
   if (kind === 'text') return null;
 
-  if (kind === 'full-primary') {
+  if (kind === 'yes') {
     return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="shrink-0 mt-[2px]">
-        <rect x="2" y="2" width="14" height="14" fill="var(--ink)" />
-        <path
-          d="M5.5 9.2L7.8 11.5L12.5 6.5"
-          stroke="var(--bg)"
-          strokeWidth="1.8"
-          strokeLinecap="square"
-        />
-      </svg>
-    );
-  }
-
-  if (kind === 'full') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="shrink-0 mt-[2px]">
-        <rect x="2.75" y="2.75" width="12.5" height="12.5" stroke="var(--ink)" strokeWidth="1.5" />
-        <path
-          d="M5.5 9.2L7.8 11.5L12.5 6.5"
-          stroke="var(--ink)"
-          strokeWidth="1.6"
-          strokeLinecap="square"
-        />
-      </svg>
+      <span
+        aria-hidden="true"
+        className="mt-[2px] h-5 w-5 rounded-full inline-flex items-center justify-center shrink-0"
+        style={
+          featured
+            ? { background: '#c6f24e', color: '#0a0d14' }
+            : { background: 'var(--surface-inset)', color: 'var(--ink)' }
+        }
+      >
+        <Check className="w-3 h-3 stroke-[2.6]" />
+      </span>
     );
   }
 
   if (kind === 'partial') {
     return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="shrink-0 mt-[2px]">
-        <rect x="2.75" y="2.75" width="12.5" height="12.5" stroke="var(--ink-muted)" strokeWidth="1.5" />
-        <rect x="2.75" y="2.75" width="6.25" height="12.5" fill="var(--ink-muted)" />
-      </svg>
+      <span
+        aria-hidden="true"
+        className="mt-[2px] h-5 w-5 rounded-full inline-flex items-center justify-center shrink-0 bg-[var(--amber-soft)] border border-[var(--amber-border)] text-[var(--amber)]"
+      >
+        <Minus className="w-3 h-3 stroke-[2.5]" />
+      </span>
     );
   }
 
   if (kind === 'na') {
     return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="shrink-0 mt-[2px]">
-        <rect x="2.75" y="2.75" width="12.5" height="12.5" stroke="var(--border-strong)" strokeWidth="1.5" />
-        <path d="M5.5 9H12.5" stroke="var(--ink-muted)" strokeWidth="1.5" />
-      </svg>
+      <span
+        aria-hidden="true"
+        className="mt-[2px] h-5 w-5 rounded-full inline-flex items-center justify-center shrink-0 bg-[var(--surface-inset)] text-[var(--ink-muted)]"
+      >
+        <Minus className="w-3 h-3 stroke-[2]" />
+      </span>
     );
   }
 
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="shrink-0 mt-[2px]">
-      <rect x="2.75" y="2.75" width="12.5" height="12.5" stroke="var(--border-strong)" strokeWidth="1.5" />
-      <path d="M3.5 14.5L14.5 3.5" stroke="var(--ink-muted)" strokeWidth="1.4" />
-    </svg>
+    <span
+      aria-hidden="true"
+      className="mt-[2px] h-5 w-5 rounded-full inline-flex items-center justify-center shrink-0 bg-[var(--danger-soft)] border border-[var(--danger-border)] text-[var(--danger)]"
+    >
+      <X className="w-3 h-3 stroke-[2.5]" />
+    </span>
   );
 }
 
-function MatrixCell({ cell, emphasis = false }: { cell: Cell; emphasis?: boolean }) {
+function MatrixCell({ cell, featured = false }: { cell: Cell; featured?: boolean }) {
   return (
-    <div className="flex items-start gap-2.5 text-[15px] leading-[1.5]">
-      <StatusSquare kind={cell.kind} />
+    <div className="flex items-start gap-2.5 text-[14.5px] leading-[1.5]">
+      <StatusIcon kind={cell.kind} featured={featured} />
       {cell.sr && <span className="sr-only">{cell.sr}: </span>}
-      <span className={emphasis ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-secondary)]'}>
+      <span
+        className={
+          featured
+            ? 'text-[#edeff3] font-medium'
+            : 'text-[var(--ink-secondary)]'
+        }
+      >
         {cell.text}
       </span>
     </div>
@@ -140,63 +162,92 @@ export function Matrix() {
         </div>
 
         <div className="relative mt-12 overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-[var(--border-strong)]">
-                <th
-                  scope="col"
-                  className="py-4 pr-6 text-[13px] font-medium text-[var(--ink-muted)] w-[24%]"
-                >
-                  Capability
-                </th>
-                <th
-                  scope="col"
-                  className="py-4 px-5 text-[15px] font-display font-bold tracking-[-0.02em] text-[var(--ink)] w-[26%]"
-                >
-                  <span className="hl">SiliconSafe</span>
-                </th>
-                <th
-                  scope="col"
-                  className="py-4 px-5 text-[15px] font-display font-bold tracking-[-0.02em] text-[var(--ink)] w-[25%]"
-                >
-                  Safe&#123;Wallet&#125;
-                </th>
-                <th
-                  scope="col"
-                  className="py-4 pl-5 text-[15px] font-display font-bold tracking-[-0.02em] text-[var(--ink)] w-[25%]"
-                >
-                  Centralized MPC
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)] border-b border-[var(--border-strong)]">
-              {ROWS.map((row) => (
-                <tr key={row.capability}>
+          <div className="min-w-[820px] rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-card)] overflow-hidden">
+            <table className="w-full border-collapse text-left table-fixed">
+              <thead>
+                <tr className="border-b border-[var(--border-subtle)]">
                   <th
-                    scope="row"
-                    className="py-5 pr-6 text-[15px] font-medium text-[var(--ink)] align-top"
+                    scope="col"
+                    className="w-[27%] px-6 py-5 text-[13px] font-medium text-[var(--ink-muted)] align-middle"
                   >
-                    {row.capability === 'delegatecall to arbitrary code' ? (
-                      <>
-                        <code className="font-mono text-[14px]">delegatecall</code> to arbitrary code
-                      </>
-                    ) : (
-                      row.capability
-                    )}
+                    Security &amp; custody capability
                   </th>
-                  <td className="py-5 px-5 align-top">
-                    <MatrixCell cell={row.siliconsafe} emphasis />
-                  </td>
-                  <td className="py-5 px-5 align-top">
-                    <MatrixCell cell={row.safe} />
-                  </td>
-                  <td className="py-5 pl-5 align-top">
-                    <MatrixCell cell={row.mpc} />
-                  </td>
+                  <th
+                    scope="col"
+                    className="w-[26%] px-6 py-5 bg-[#0a0d14] text-[#edeff3] border-b border-white/[0.1] align-middle"
+                  >
+                    <div className="inline-flex items-center gap-2.5">
+                      <SiliconSafeMark size={22} />
+                      <span className="font-display font-bold text-[17px] tracking-[-0.02em]">
+                        SiliconSafe
+                      </span>
+                    </div>
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[24%] px-6 py-5 text-[16px] font-display font-bold tracking-[-0.02em] text-[var(--ink)] align-middle"
+                  >
+                    Safe&#123;Wallet&#125;
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[23%] px-6 py-5 text-[16px] font-display font-bold tracking-[-0.02em] text-[var(--ink)] align-middle"
+                  >
+                    Centralized MPC
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {ROWS.map((row, idx) => {
+                  const Icon = row.icon;
+                  const isLast = idx === ROWS.length - 1;
+                  return (
+                    <tr
+                      key={row.capability}
+                      className={isLast ? '' : 'border-b border-[var(--border-subtle)]'}
+                    >
+                      <th
+                        scope="row"
+                        className="px-6 py-5 text-[14.5px] font-medium text-[var(--ink)] align-top"
+                      >
+                        <div className="flex items-start gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 h-6 w-6 rounded-[7px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] inline-flex items-center justify-center shrink-0 text-[var(--ink-secondary)]"
+                          >
+                            <Icon className="w-3.5 h-3.5" />
+                          </span>
+                          <span>
+                            {row.capability === 'delegatecall to arbitrary code' ? (
+                              <>
+                                <code className="font-mono text-[13.5px]">delegatecall</code> to
+                                arbitrary code
+                              </>
+                            ) : (
+                              row.capability
+                            )}
+                          </span>
+                        </div>
+                      </th>
+                      <td
+                        className={`px-6 py-5 bg-[#0a0d14] align-top ${
+                          isLast ? '' : 'border-b border-white/[0.08]'
+                        }`}
+                      >
+                        <MatrixCell cell={row.siliconsafe} featured />
+                      </td>
+                      <td className="px-6 py-5 align-top">
+                        <MatrixCell cell={row.safe} />
+                      </td>
+                      <td className="px-6 py-5 align-top">
+                        <MatrixCell cell={row.mpc} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
