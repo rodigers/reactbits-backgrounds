@@ -103,7 +103,7 @@ export function Incidents() {
         {/* Ledger header */}
         <div
           aria-hidden="true"
-          className="hidden lg:grid lg:grid-cols-[7.5rem_minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,1.1fr)] gap-8 mt-14 pb-3 border-b border-[var(--border-strong)] text-[13px] leading-[1.4] text-[var(--ink-muted)]"
+          className="hidden lg:grid lg:grid-cols-[7.5rem_minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,1.1fr)] gap-8 mt-14 pb-3 px-5 sm:px-7 border-b border-[var(--border-strong)] text-[13px] leading-[1.4] text-[var(--ink-muted)]"
         >
           <span>Date</span>
           <span>Incident</span>

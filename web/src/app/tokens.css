@@ -48,8 +48,8 @@
   --amber-border: rgba(138, 90, 0, 0.26);
 
   /* Nav glass and elevation */
-  --nav-glass: rgba(232, 235, 239, 0.78);
-  --nav-glass-border: rgba(10, 13, 20, 0.1);
+  --nav-glass: rgba(246, 247, 249, 0.90);
+  --nav-glass-border: rgba(10, 13, 20, 0.12);
   --nav-glass-shadow: 0 6px 24px -10px rgba(10, 13, 20, 0.16);
 
   /* Layered soft shadows: contact + ambient + bloom, with an inner top highlight */
