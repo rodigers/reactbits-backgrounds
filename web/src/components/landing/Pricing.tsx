@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { CountUp, Reveal } from '@/components/Motion';
 import {
   Activity,
   ArrowUpRight,
@@ -106,11 +107,16 @@ export function Pricing() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 py-24 md:py-36 bg-[var(--bg)] text-[var(--ink)] border-t border-[var(--border-subtle)]"
+      className="scroll-mt-20 relative overflow-hidden py-16 sm:py-20 md:py-32 bg-[var(--bg)] text-[var(--ink)] border-t border-[var(--border-subtle)]"
     >
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'var(--wash-cool), var(--wash-signal)' }}
+      />
+      <div className="relative max-w-[1240px] mx-auto px-5 sm:px-8">
         {/* Section header + billing toggle */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-[44rem]">
             <h2 className="font-display font-bold text-[clamp(2.4rem,5.2vw,4.75rem)] tracking-[-0.04em] leading-[0.98] [text-wrap:balance]">
               Priced like software, secured like hardware.
@@ -123,16 +129,16 @@ export function Pricing() {
           <div
             role="radiogroup"
             aria-label="Billing interval"
-            className="inline-flex shrink-0 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-inset)] p-1 self-start lg:self-end"
+            className="inline-flex shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-1 shadow-[inset_0_1px_2px_rgba(10,13,20,0.08)] self-start lg:self-end"
           >
             <button
               type="button"
               role="radio"
               aria-checked={billing === 'monthly'}
               onClick={() => setBilling('monthly')}
-              className={`h-9 px-4 rounded-[7px] text-[14px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
+              className={`h-9 px-4 rounded-full text-[14px] font-medium whitespace-nowrap cursor-pointer transition-all duration-300 ${
                 billing === 'monthly'
-                  ? 'bg-[var(--ink)] text-[var(--bg)]'
+                  ? 'bg-[var(--ink)] text-[var(--bg)] shadow-[0_4px_12px_-4px_rgba(10,13,20,0.5)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
               }`}
             >
@@ -143,37 +149,38 @@ export function Pricing() {
               role="radio"
               aria-checked={billing === 'annual'}
               onClick={() => setBilling('annual')}
-              className={`h-9 px-4 rounded-[7px] text-[14px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
+              className={`h-9 px-4 rounded-full text-[14px] font-medium whitespace-nowrap cursor-pointer transition-all duration-300 ${
                 billing === 'annual'
-                  ? 'bg-[var(--ink)] text-[var(--bg)]'
+                  ? 'bg-[var(--ink)] text-[var(--bg)] shadow-[0_4px_12px_-4px_rgba(10,13,20,0.5)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
               }`}
             >
               Annual · -20%
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* Elevated 3-Column Tiers */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {PLANS.map((plan) => {
+          {PLANS.map((plan, pi) => {
             const Icon = plan.icon;
             const price = getPrice(plan);
             const isFeatured = Boolean(plan.featured);
 
             return (
-              <div
+              <Reveal
                 key={plan.id}
-                className={`relative rounded-[16px] p-7 sm:p-8 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 ${
+                index={pi}
+                className={`lift relative rounded-[24px] p-7 sm:p-8 flex flex-col justify-between ${
                   isFeatured
-                    ? 'bg-[#0a0d14] text-[#edeff3] border border-white/[0.14] shadow-[0_28px_60px_-24px_rgba(10,13,20,0.65)]'
-                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--border-subtle)]'
+                    ? 'bg-[#0a0d14] text-[#edeff3] border border-white/[0.14] shadow-[0_2px_4px_rgba(10,13,20,0.2),0_36px_70px_-26px_rgba(10,13,20,0.7)]'
+                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)]'
                 }`}
               >
                 {isFeatured && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-40 rounded-t-[16px]"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-40 rounded-t-[24px]"
                     style={{
                       background:
                         'radial-gradient(80% 70% at 50% 0%, rgba(198,242,78,0.18) 0%, rgba(10,13,20,0) 100%)',
@@ -185,7 +192,7 @@ export function Pricing() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="inline-flex items-center gap-2.5">
                       <span
-                        className={`h-10 w-10 rounded-[10px] inline-flex items-center justify-center border ${
+                        className={`icon-pop h-11 w-11 rounded-[14px] inline-flex items-center justify-center border ${
                           isFeatured
                             ? 'bg-[rgba(198,242,78,0.12)] border-[rgba(198,242,78,0.3)] text-[#c6f24e]'
                             : 'bg-[var(--surface-inset)] border-[var(--border-subtle)] text-[var(--ink)]'
@@ -219,7 +226,7 @@ export function Pricing() {
 
                   <div className="mt-7 flex items-baseline gap-2.5">
                     <span className="font-display font-bold text-[56px] leading-none tracking-[-0.04em] num">
-                      ${price}
+                      $<CountUp to={price} trigger="change" duration={650} />
                     </span>
                     <span
                       className={`text-[18px] line-through num ${
@@ -278,7 +285,7 @@ export function Pricing() {
                 <div className="relative z-10 mt-9">
                   <Link
                     href={`/deploy?plan=${plan.id}&billing=${billing}`}
-                    className={`w-full h-12 rounded-[10px] text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all ${
+                    className={`w-full h-12 rounded-[14px] text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all ${
                       isFeatured ? 'btn-signal' : 'btn-secondary'
                     }`}
                   >
@@ -286,13 +293,13 @@ export function Pricing() {
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Trust strip */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--surface)] px-6 py-4">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 rounded-[20px] shadow-[var(--shadow-card)] border border-[var(--border-subtle)] bg-[var(--surface)] px-6 py-4">
           {[
             { icon: ShieldCheck, text: '100% self-custodial on OKX X Layer' },
             { icon: Cpu, text: '392-gate TAP-02 netlist pinned on-chain' },

@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
+import { Reveal } from '@/components/Motion';
 import { SiliconSafeBrand } from '@/components/MarketingNavbar';
 import { XLAYER_CONTRACTS, XLAYER_EXPLORER } from '@/lib/xlayer';
 
@@ -48,8 +49,12 @@ export function Closing() {
     <>
       {/* Full-bleed lime closing CTA block */}
       <section
-        className="relative overflow-hidden py-24 md:py-36"
-        style={{ background: 'var(--signal)', color: '#0a0d14' }}
+        className="relative overflow-hidden py-16 sm:py-20 md:py-32"
+        style={{
+          background:
+            'radial-gradient(70% 90% at 15% 0%, rgba(255,255,255,0.35), transparent 60%), linear-gradient(160deg, var(--signal) 0%, #b4e22a 100%)',
+          color: '#0a0d14',
+        }}
       >
         <svg
           aria-hidden="true"
@@ -63,7 +68,7 @@ export function Closing() {
           <rect x="13.5" y="13.5" width="5" height="5" fill="currentColor" />
         </svg>
 
-        <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">
+        <Reveal className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">
           <h2 className="font-display font-extrabold text-[clamp(3.5rem,11vw,11rem)] tracking-[-0.05em] leading-[0.88] max-w-[12ch]">
             Tape out your treasury.
           </h2>
@@ -71,7 +76,7 @@ export function Closing() {
           <div className="mt-10">
             <Link
               href="/deploy?plan=growth&billing=annual"
-              className="h-[54px] px-7 rounded-[8px] text-[16px] font-semibold inline-flex items-center gap-2 transition-opacity hover:opacity-90"
+              className="h-[54px] px-7 rounded-[14px] shadow-[0_14px_30px_-12px_rgba(10,13,20,0.55)] hover:-translate-y-0.5 text-[16px] font-semibold inline-flex items-center gap-2 transition-opacity hover:opacity-90"
               style={{ background: '#0a0d14', color: '#f6f7f9' }}
             >
               Deploy a vault
@@ -83,7 +88,7 @@ export function Closing() {
             Connect a wallet to deploy live on X Layer, or switch the app to Gasless Sandbox to
             try every flow without gas.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Modern elevated dark SaaS footer */}
@@ -104,7 +109,7 @@ export function Closing() {
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">
           {/* Elevated glass command panel */}
-          <div className="rounded-[14px] border border-white/[0.1] bg-white/[0.03] backdrop-blur-md p-6 sm:p-8 lg:p-10">
+          <div className="rounded-[24px] border border-white/[0.1] bg-white/[0.04] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_30px_60px_-30px_rgba(0,0,0,0.7)] p-6 sm:p-8 lg:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-6">
                 <div className="flex flex-wrap items-center gap-4">
@@ -129,14 +134,14 @@ export function Closing() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link
                     href="/deploy"
-                    className="btn-signal h-11 px-5 rounded-[8px] text-[15px] font-semibold inline-flex items-center gap-1.5"
+                    className="btn-signal h-11 px-5 rounded-[12px] text-[15px] font-semibold inline-flex items-center gap-1.5"
                   >
                     Launch vault studio
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/audit"
-                    className="h-11 px-5 rounded-[8px] border border-white/[0.14] bg-white/[0.04] hover:bg-white/[0.08] text-[15px] font-medium text-[var(--ink)] inline-flex items-center gap-1.5 transition-colors"
+                    className="h-11 px-5 rounded-[12px] border border-white/[0.14] bg-white/[0.04] hover:bg-white/[0.08] text-[15px] font-medium text-[var(--ink)] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <Terminal className="w-4 h-4 text-[var(--signal)]" aria-hidden="true" />
                     Audit console
@@ -150,7 +155,7 @@ export function Closing() {
                   type="button"
                   onClick={() => copyHash('bios', XLAYER_CONTRACTS.biosKeccak256)}
                   title={XLAYER_CONTRACTS.biosKeccak256}
-                  className="group text-left rounded-[10px] border border-white/[0.09] hover:border-[rgba(198,242,78,0.45)] bg-[#080b11]/90 p-4 cursor-pointer transition-colors"
+                  className="group text-left rounded-[16px] border border-white/[0.09] hover:border-[rgba(198,242,78,0.45)] bg-[#080b11]/90 p-4 cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--ink-muted)]">
                     <span>BIOS netlist keccak256</span>
@@ -172,7 +177,7 @@ export function Closing() {
                   type="button"
                   onClick={() => copyHash('deweb', DEWEB_SHA256)}
                   title={DEWEB_SHA256}
-                  className="group text-left rounded-[10px] border border-white/[0.09] hover:border-[rgba(198,242,78,0.45)] bg-[#080b11]/90 p-4 cursor-pointer transition-colors"
+                  className="group text-left rounded-[16px] border border-white/[0.09] hover:border-[rgba(198,242,78,0.45)] bg-[#080b11]/90 p-4 cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--ink-muted)]">
                     <span>DeWEB shell SHA-256</span>
@@ -264,7 +269,7 @@ export function Closing() {
                     target="_blank"
                     rel="noreferrer"
                     title={item.address}
-                    className="group rounded-[10px] border border-white/[0.08] hover:border-[rgba(198,242,78,0.4)] bg-white/[0.025] hover:bg-white/[0.05] px-4 py-3.5 flex items-center justify-between gap-3 transition-colors"
+                    className="group rounded-[16px] border border-white/[0.08] hover:border-[rgba(198,242,78,0.4)] bg-white/[0.025] hover:bg-white/[0.05] px-4 py-3.5 flex items-center justify-between gap-3 transition-colors"
                   >
                     <div className="min-w-0">
                       <p className="text-[15px] font-medium text-[var(--ink)] truncate">
@@ -293,7 +298,7 @@ export function Closing() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="self-start sm:self-auto shrink-0 h-9 px-3.5 rounded-[8px] border border-white/[0.12] hover:border-[rgba(198,242,78,0.45)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="self-start sm:self-auto shrink-0 h-9 px-3.5 rounded-full border border-white/[0.12] hover:border-[rgba(198,242,78,0.45)] text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               Back to top
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />

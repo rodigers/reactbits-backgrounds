@@ -173,13 +173,13 @@ export function EnvelopeDemo() {
           onChange={(e) => setText(e.target.value)}
           maxLength={140}
           rows={2}
-          className="mt-2.5 w-full bg-[var(--surface)] border border-[var(--border-strong)] px-3.5 py-2.5 text-[15px] leading-[1.45] text-[var(--ink)] resize-none"
+          className="mt-2.5 w-full rounded-[12px] bg-[var(--surface)] border border-[var(--border-strong)] px-3.5 py-2.5 text-[15px] leading-[1.45] text-[var(--ink)] resize-none"
         />
 
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5 pt-5 border-t border-[var(--border-subtle)]">
           <div className="min-w-0">
             <p className="text-[13px] text-[var(--ink-muted)]">A hosted relay would store</p>
-            <pre className="mt-2 p-3 bg-[var(--surface)] border border-[var(--border-subtle)] font-mono text-[13px] leading-[1.45] text-[var(--ink-secondary)] whitespace-pre-wrap break-words min-h-[120px]">
+            <pre className="mt-2 p-3 rounded-[12px] bg-[var(--surface)] border border-[var(--border-subtle)] font-mono text-[13px] leading-[1.45] text-[var(--ink-secondary)] whitespace-pre-wrap break-words min-h-[120px]">
               {sealed ? sealed.plaintextPreview : JSON.stringify({ note: text }, null, 2)}
             </pre>
           </div>
@@ -193,7 +193,7 @@ export function EnvelopeDemo() {
                 </span>
               )}
             </div>
-            <pre className="mt-2 p-3 bg-[var(--surface)] border border-[var(--border-subtle)] font-mono text-[13px] leading-[1.45] text-[var(--ink)] whitespace-pre-wrap break-all min-h-[120px]">
+            <pre className="mt-2 p-3 rounded-[12px] bg-[var(--surface)] border border-[var(--border-subtle)] font-mono text-[13px] leading-[1.45] text-[var(--ink)] whitespace-pre-wrap break-all min-h-[120px]">
               {sealed ? `${sealed.payloadHex.slice(0, 160)}...` : 'Sealing with X25519...'}
             </pre>
           </div>
@@ -349,7 +349,7 @@ export function EpochDemo() {
             <button
               type="button"
               onClick={handleSend}
-              className="btn-primary h-10 px-5 rounded-[8px] text-[15px] font-semibold cursor-pointer"
+              className="btn-primary h-10 px-5 rounded-[12px] text-[15px] font-semibold cursor-pointer"
             >
               Send
             </button>
@@ -381,7 +381,7 @@ export function EpochDemo() {
             </span>
           </div>
 
-          <div className="mt-2.5 relative h-3 bg-[var(--surface)] border border-[var(--border-subtle)]">
+          <div className="mt-2.5 relative h-3 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)]">
             <div
               className="h-full transition-[width] duration-200"
               style={{

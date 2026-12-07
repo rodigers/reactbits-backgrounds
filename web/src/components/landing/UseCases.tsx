@@ -1,4 +1,6 @@
 import React from 'react';
+import { Reveal } from '@/components/Motion';
+import { DieIcon, KeysIcon, Orbs, ShieldFlowIcon, VaultIcon } from './Assets';
 
 interface UseCase {
   title: string;
@@ -49,54 +51,57 @@ const USE_CASES: UseCase[] = [
   },
 ];
 
+const ICONS = [VaultIcon, KeysIcon, ShieldFlowIcon, DieIcon];
+
 export function UseCases() {
   return (
     <section
       id="use-cases"
-      className="scroll-mt-20 sheet py-24 md:py-36 bg-[var(--bg)] text-[var(--ink)]"
+      className="scroll-mt-20 sheet relative overflow-hidden py-16 sm:py-20 md:py-32 bg-[var(--bg)] text-[var(--ink)]"
     >
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="max-w-[54rem]">
-          <h2 className="font-display font-bold text-[clamp(2.4rem,5.2vw,4.75rem)] tracking-[-0.04em] leading-[0.98] [text-wrap:balance]">
+      <Orbs tone="signal" />
+      <div className="relative max-w-[1240px] mx-auto px-5 sm:px-8">
+        <Reveal className="max-w-[54rem]">
+          <h2 className="font-display font-bold text-[clamp(2.4rem,5.2vw,4.75rem)] tracking-[-0.04em] leading-[1] [text-wrap:balance]">
             Built for teams that can&apos;t afford one wrong signature.
           </h2>
-        </div>
+          <p className="mt-5 text-[13px] leading-[1.4] text-[var(--ink-muted)]">
+            Example starting policies. Every value is editable at deploy.
+          </p>
+        </Reveal>
 
-        <div className="mt-14 border-t border-[var(--border-strong)] divide-y divide-[var(--border-subtle)]">
-          {USE_CASES.map((item, idx) => (
-            <div
-              key={item.title}
-              className="py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
-            >
-              <div className="lg:col-span-5">
-                <h3 className="font-display font-bold text-[clamp(1.5rem,2.4vw,2.1rem)] tracking-[-0.03em] leading-[1.1] text-[var(--ink)]">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+          {USE_CASES.map((item, idx) => {
+            const Icon = ICONS[idx % ICONS.length];
+            return (
+              <Reveal
+                key={item.title}
+                index={idx % 2}
+                className="lift flex flex-col rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-card)] p-6 sm:p-8"
+              >
+                <span className="icon-pop inline-flex h-14 w-14 items-center justify-center rounded-[18px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] text-[var(--ink)]">
+                  <Icon size={34} />
+                </span>
+                <h3 className="mt-6 font-display font-bold text-[clamp(1.5rem,2.2vw,1.9rem)] leading-[1.12] text-[var(--ink)]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-[18px] leading-[1.55] text-[var(--ink-secondary)] max-w-[44ch]">
+                <p className="mt-3 text-[17px] leading-[1.6] text-[var(--ink-secondary)] max-w-[44ch]">
                   {item.promise}
                 </p>
-              </div>
-
-              <div className="lg:col-span-7">
-                {idx === 0 && (
-                  <p className="mb-3 text-[13px] leading-[1.4] text-[var(--ink-muted)]">
-                    Example starting policies. Every value is editable at deploy.
-                  </p>
-                )}
-                <dl className="border-t border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                <dl className="mt-6 pt-2 border-t border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
                   {item.policies.map(([term, def]) => (
                     <div
                       key={term}
-                      className="py-3 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-1 sm:gap-6 text-[15px] leading-[1.5]"
+                      className="py-3 grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 text-[15px] leading-[1.5]"
                     >
                       <dt className="text-[var(--ink-muted)]">{term}</dt>
                       <dd className="text-[var(--ink)] font-medium">{def}</dd>
                     </div>
                   ))}
                 </dl>
-              </div>
-            </div>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

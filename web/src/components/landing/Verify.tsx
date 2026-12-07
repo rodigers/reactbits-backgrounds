@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp, Reveal } from '@/components/Motion';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -125,9 +126,9 @@ export function Verify() {
   -d '{"mode":"fuzz_invariants","iterations":64}'`;
 
   return (
-    <section id="verify" data-theme="dark" className="scroll-mt-20 theme-scope py-24 md:py-36">
+    <section id="verify" data-theme="dark" className="scroll-mt-20 theme-scope py-16 sm:py-20 md:py-32">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="max-w-[50rem]">
+        <Reveal className="max-w-[50rem]">
           <h2 className="font-display font-bold text-[clamp(2.4rem,5.2vw,4.75rem)] tracking-[-0.04em] leading-[0.98] [text-wrap:balance]">
             Don&apos;t take our word. Run it.
           </h2>
@@ -135,16 +136,16 @@ export function Verify() {
             Every claim on this page is reproducible in your browser, from the command line,
             or by an AI agent.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 pt-12 border-t border-[var(--border-strong)] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 lg:divide-x lg:divide-[var(--border-subtle)]">
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left: in-browser fuzz */}
-          <div className="min-w-0 lg:pr-12">
+          <Reveal className="min-w-0 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-card)] p-6 sm:p-8">
             <button
               type="button"
               onClick={runFuzz}
               disabled={running}
-              className="btn-signal h-[52px] px-6 rounded-[8px] text-[15px] font-semibold cursor-pointer disabled:opacity-70"
+              className="btn-signal h-[52px] px-6 rounded-[12px] text-[15px] font-semibold cursor-pointer disabled:opacity-70"
             >
               {running ? 'Running 256 transactions...' : 'Fire 256 random transactions at the circuit'}
             </button>
@@ -159,19 +160,19 @@ export function Verify() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
                     <div>
                       <p className="font-display font-bold text-[34px] leading-none tracking-[-0.03em] text-[var(--ink)] num">
-                        {result.total}
+                        <CountUp key={result.elapsedMs} to={result.total} duration={900} />
                       </p>
                       <p className="mt-1.5 text-[13px] text-[var(--ink-muted)]">transactions</p>
                     </div>
                     <div>
                       <p className="font-display font-bold text-[34px] leading-none tracking-[-0.03em] text-[var(--ink)] num">
-                        {result.released}
+                        <CountUp key={result.elapsedMs} to={result.released} duration={900} />
                       </p>
                       <p className="mt-1.5 text-[13px] text-[var(--ink-muted)]">released</p>
                     </div>
                     <div>
                       <p className="font-display font-bold text-[34px] leading-none tracking-[-0.03em] text-[var(--ink)] num">
-                        {result.blocked}
+                        <CountUp key={result.elapsedMs} to={result.blocked} duration={900} />
                       </p>
                       <p className="mt-1.5 text-[13px] text-[var(--ink-muted)]">blocked</p>
                     </div>
@@ -181,7 +182,7 @@ export function Verify() {
                           result.violations > 0 ? 'text-[var(--danger)]' : 'text-[var(--signal)]'
                         }`}
                       >
-                        {result.violations}
+                        <CountUp key={result.elapsedMs} to={result.violations} duration={900} />
                       </p>
                       <p className="mt-1.5 text-[13px] text-[var(--ink-muted)]">violations</p>
                     </div>
@@ -198,7 +199,7 @@ export function Verify() {
                 <li key={line} className="flex items-start gap-3 text-[15px] leading-[1.5] text-[var(--ink-secondary)]">
                   <span
                     aria-hidden="true"
-                    className="w-[10px] h-[10px] mt-[6px] shrink-0 block transition-colors"
+                    className="w-[10px] h-[10px] mt-[6px] shrink-0 block rounded-full transition-colors"
                     style={{
                       backgroundColor:
                         result && result.violations === 0 ? 'var(--signal)' : 'transparent',
@@ -212,10 +213,10 @@ export function Verify() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Right: on-chain + agent access */}
-          <div className="min-w-0 lg:pl-12">
+          <Reveal index={1} className="min-w-0 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-card)] p-6 sm:p-8">
             <h3 className="font-display font-bold text-[22px] tracking-[-0.03em] text-[var(--ink)]">
               Deployed on OKX X Layer
             </h3>
@@ -244,7 +245,7 @@ export function Verify() {
               </tbody>
             </table>
 
-            <pre className="mt-6 p-4 bg-[var(--well-bg)] border border-[var(--well-border)] font-mono text-[13px] leading-[1.55] text-[var(--ink-secondary)] overflow-x-auto">
+            <pre className="mt-6 p-4 rounded-[16px] bg-[var(--well-bg)] border border-[var(--well-border)] font-mono text-[13px] leading-[1.55] text-[var(--ink-secondary)] overflow-x-auto">
               <code>{curlSnippet}</code>
             </pre>
 
@@ -285,7 +286,7 @@ export function Verify() {
                 Source on GitHub
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

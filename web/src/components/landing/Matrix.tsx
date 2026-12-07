@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/Motion';
 import React from 'react';
 import {
   BadgeDollarSign,
@@ -153,16 +154,16 @@ function MatrixCell({ cell, featured = false }: { cell: Cell; featured?: boolean
 
 export function Matrix() {
   return (
-    <section className="pt-0 pb-24 md:pb-36 bg-[var(--bg)] text-[var(--ink)]">
+    <section className="pt-0 pb-16 sm:pb-20 md:pb-32 bg-[var(--bg)] text-[var(--ink)]">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="max-w-[50rem]">
+        <Reveal className="max-w-[50rem]">
           <h2 className="font-display font-bold text-[clamp(2.4rem,5.2vw,4.75rem)] tracking-[-0.04em] leading-[0.98] [text-wrap:balance]">
             What changes when the rules can&apos;t be edited.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="relative mt-12 overflow-x-auto">
-          <div className="min-w-[820px] rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-card)] overflow-hidden">
+        <Reveal index={1} className="relative mt-12 overflow-x-auto">
+          <div className="min-w-[820px] rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-elevated)] overflow-hidden">
             <table className="w-full border-collapse text-left table-fixed">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)]">
@@ -204,7 +205,7 @@ export function Matrix() {
                   return (
                     <tr
                       key={row.capability}
-                      className={isLast ? '' : 'border-b border-[var(--border-subtle)]'}
+                      className={`transition-colors hover:bg-[var(--accent-soft)] ${isLast ? '' : 'border-b border-[var(--border-subtle)]'}`}
                     >
                       <th
                         scope="row"
@@ -213,7 +214,7 @@ export function Matrix() {
                         <div className="flex items-start gap-3">
                           <span
                             aria-hidden="true"
-                            className="mt-0.5 h-6 w-6 rounded-[7px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] inline-flex items-center justify-center shrink-0 text-[var(--ink-secondary)]"
+                            className="mt-0.5 h-7 w-7 rounded-[10px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] inline-flex items-center justify-center shrink-0 text-[var(--ink-secondary)]"
                           >
                             <Icon className="w-3.5 h-3.5" />
                           </span>
@@ -248,7 +249,7 @@ export function Matrix() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

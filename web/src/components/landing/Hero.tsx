@@ -45,21 +45,21 @@ export function Hero() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 lg:gap-12">
           {/* Headline block */}
           <div className="min-w-0 flex-1">
-            <h1 className="font-display font-extrabold text-[clamp(3rem,7.4vw,7.4rem)] tracking-[-0.045em] leading-[0.92] text-[var(--ink)]">
+            <h1 style={{ '--d': 80 } as React.CSSProperties} className="enter font-display font-extrabold text-[clamp(3rem,7.4vw,7.4rem)] tracking-[-0.045em] leading-[0.92] text-[var(--ink)]">
               Tape out
               <br />
               your <span className="hl">treasury.</span>
             </h1>
 
-            <p className="mt-6 text-[18px] leading-[1.55] text-[var(--ink-secondary)] max-w-[34rem]">
+            <p style={{ '--d': 240 } as React.CSSProperties} className="enter mt-6 text-[18px] leading-[1.6] text-[var(--ink-secondary)] max-w-[34rem]">
               SiliconSafe freezes your spending rules into an on-chain logic circuit.
               Hijacked pages and stolen keys still can&apos;t move funds outside them.
             </p>
 
-            <div className="mt-8">
+            <div style={{ '--d': 400 } as React.CSSProperties} className="enter mt-8">
               <Link
                 href="/deploy"
-                className="btn-signal h-[52px] px-6 rounded-[8px] text-[16px] font-semibold inline-flex items-center gap-2"
+                className="btn-signal h-[52px] px-6 rounded-[12px] text-[16px] font-semibold inline-flex items-center gap-2"
               >
                 Deploy a vault
                 <ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -68,9 +68,12 @@ export function Hero() {
           </div>
 
           {/* Scenario panel */}
-          <div className="w-full lg:w-[380px] shrink-0">
+          <div
+            style={{ '--d': 560 } as React.CSSProperties}
+            className="enter glass w-full lg:w-[400px] shrink-0 rounded-[24px] p-5 sm:p-6"
+          >
             <div aria-live="polite" className="pb-4 border-b border-[var(--border-strong)]">
-              <p className="font-display font-bold text-[28px] leading-[1.1] tracking-[-0.03em]">
+              <p key={String(res.allowExec) + sc.id} className="panel-in font-display font-bold text-[28px] leading-[1.1] tracking-[-0.03em]">
                 {res.allowExec ? (
                   <span className="text-[var(--signal)]">Released.</span>
                 ) : (
@@ -106,10 +109,11 @@ export function Hero() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-[10px] h-[10px] shrink-0 block transition-colors"
+                      className="w-[10px] h-[10px] shrink-0 block rounded-full transition-all duration-300"
                       style={{
                         backgroundColor: active ? 'var(--signal)' : 'transparent',
                         border: active ? '1px solid var(--signal)' : '1px solid var(--border-strong)',
+                         boxShadow: active ? '0 0 0 4px rgba(198,242,78,0.16), 0 0 12px rgba(198,242,78,0.5)' : 'none',
                       }}
                     />
                     <span>{item.label}</span>
