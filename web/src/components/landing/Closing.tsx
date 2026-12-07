@@ -213,7 +213,7 @@ export function Closing() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="group inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+                      className="group link-underline-sm inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] opacity-0 group-hover:opacity-100 transition-opacity" />
                       <span>{label}</span>
@@ -229,7 +229,7 @@ export function Closing() {
                 <li>
                   <Link
                     href="/audit"
-                    className="group inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+                    className="group link-underline-sm inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     <span>Audit console</span>
@@ -246,7 +246,7 @@ export function Closing() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+                      className="group link-underline-sm inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] opacity-0 group-hover:opacity-100 transition-opacity" />
                       <span>{label}</span>
