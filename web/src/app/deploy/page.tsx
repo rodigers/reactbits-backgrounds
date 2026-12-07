@@ -337,7 +337,7 @@ function DeployWizardInner() {
               <button
                 type="button"
                 onClick={() => setStep(item.num as 1 | 2 | 3)}
-                className={`h-10 px-4 rounded-[10px] border text-[13px] font-medium inline-flex items-center gap-2.5 transition-colors cursor-pointer ${
+                className={`h-10 px-4 rounded-[14px] border text-[13px] font-medium inline-flex items-center gap-2.5 transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--ink)] text-[var(--bg)] border-transparent'
                     : done
@@ -372,9 +372,9 @@ function DeployWizardInner() {
 
       {/* Main Wizard Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 rounded-[14px] bg-[var(--surface)] border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6">
+        <div className="lg:col-span-8 rounded-[22px] bg-[var(--surface)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)] p-6 sm:p-8 space-y-6">
           {step === 1 && (
-            <>
+            <div key="step-1" className="panel-in space-y-6">
               <div>
                 <h2 className="font-display text-xl font-bold text-[var(--ink)]">
                   Step 1 — Vault Identity &amp; Multi-Signer Quorum
@@ -488,11 +488,11 @@ function DeployWizardInner() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </>
+            </div>
           )}
 
           {step === 2 && (
-            <>
+            <div key="step-2" className="panel-in space-y-6">
               <div>
                 <h2 className="font-display text-xl font-bold text-[var(--ink)]">
                   Step 2 — Bind Registered X Layer BIOS or Synthesize Custom Chip
@@ -616,11 +616,11 @@ function DeployWizardInner() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </>
+            </div>
           )}
 
           {step === 3 && (
-            <>
+            <div key="step-3" className="panel-in space-y-6">
               <div>
                 <h2 className="font-display text-xl font-bold text-[var(--ink)]">
                   Step 3 — Deploy Live on X Layer Mainnet (Factory {XLAYER_CONTRACTS.siliconSafeFactory.slice(0, 10)}...)
@@ -762,13 +762,13 @@ function DeployWizardInner() {
                   </button>
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
 
         {/* Unified Obsidian Vault Summary & Plan Sidebar */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="rounded-[14px] bg-[#0a0d14] text-[#edeff3] border border-white/[0.1] p-6 space-y-5">
+          <div className="rounded-[22px] bg-[#0a0d14] text-[#edeff3] border border-white/[0.1] p-6 space-y-5">
             {/* Compact tier switcher */}
             <div>
               <div className="flex items-center justify-between text-[12px] text-[#8993a5] mb-2">
@@ -873,7 +873,7 @@ function DeployWizardInner() {
 
           <Link
             href="/vault"
-            className="block rounded-[12px] bg-[var(--surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] p-4 text-xs transition-colors"
+            className="block rounded-[16px] bg-[var(--surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] p-4 text-xs transition-colors"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--ink)]">Inspect Live Genesis Vault</span>

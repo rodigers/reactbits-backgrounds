@@ -419,9 +419,14 @@ export default function VaultPage() {
             </div>
 
             {whitelist.length === 0 ? (
-              <p className="text-xs text-[var(--ink-muted)]">
-                No destinations tracked yet. Add a recipient address to authorize standard CALL execution.
-              </p>
+              <div className="panel-in rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-inset)]/50 px-5 py-6 text-center">
+                <span aria-hidden="true" className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink-muted)]">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                  No destinations tracked yet. Add a recipient address to authorize standard CALL execution.
+                </p>
+              </div>
             ) : (
               <div className="space-y-2">
                 {whitelist.map((w) => (
@@ -757,7 +762,7 @@ export default function VaultPage() {
                       Verified EIP-712 ECDSA Signatures (ecrecover)
                     </div>
                     {prop.signatures.length === 0 ? (
-                      <div className="text-[var(--ink-muted)]">
+                      <div className="panel-in rounded-xl border border-dashed border-[var(--border-strong)] px-3 py-3 text-[var(--ink-muted)]">
                         No signatures yet — click Sign with Wallet below.
                       </div>
                     ) : (

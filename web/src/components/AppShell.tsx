@@ -85,7 +85,7 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
-            className="w-full h-9 px-3 rounded-[9px] bg-[var(--surface-inset)]/80 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[13px] text-[var(--ink-muted)] flex items-center justify-between cursor-pointer transition-colors"
+            className="w-full h-9 px-3 rounded-[12px] bg-[var(--surface-inset)]/80 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[13px] text-[var(--ink-muted)] flex items-center justify-between cursor-pointer transition-colors"
           >
             <span className="inline-flex items-center gap-2">
               <Search className="w-3.5 h-3.5" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function AppShell({
                         key={item.href}
                         href={item.href}
                         onClick={() => setMobileNavOpen(false)}
-                        className={`flex items-center gap-2.5 px-3 h-9 rounded-[9px] text-[13.5px] font-medium transition-colors ${
+                        className={`flex items-center gap-2.5 px-3 h-9 rounded-[12px] text-[13.5px] font-medium transition-colors ${
                           active
                             ? 'bg-[var(--ink)] text-[var(--bg)]'
                             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-inset)] hover:text-[var(--ink)]'
@@ -136,7 +136,7 @@ export function AppShell({
 
       {/* Bottom: Compact live telemetry + Back to landing */}
       <div className="p-4 border-t border-[var(--border-subtle)] space-y-3">
-        <div className="px-3 py-2.5 rounded-[10px] bg-[var(--surface-inset)]/70 border border-[var(--border-subtle)] space-y-1.5">
+        <div className="px-3 py-2.5 rounded-[14px] bg-[var(--surface-inset)]/70 border border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2 text-[12px]">
             <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)]">
               <span
@@ -219,7 +219,7 @@ export function AppShell({
 
           {/* Right Global Controls: Mode + Wallet + Theme */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="hidden md:inline-flex p-0.5 rounded-[9px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] text-[12px] font-medium">
+            <div className="hidden md:inline-flex p-0.5 rounded-[12px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] text-[12px] font-medium">
               <button
                 type="button"
                 onClick={() => setExecutionMode('mainnet')}
@@ -245,7 +245,7 @@ export function AppShell({
             </div>
 
             {walletAddress ? (
-              <div className="inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded-[9px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] text-[12.5px]">
+              <div className="inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded-[12px] bg-[var(--surface-inset)] border border-[var(--border-subtle)] text-[12.5px]">
                 <span className="font-mono font-semibold text-[var(--ink)]">
                   {walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}
                 </span>
@@ -266,7 +266,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={connectWallet}
-                className="btn-primary h-9 px-3.5 rounded-[9px] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="btn-primary h-9 px-3.5 rounded-[12px] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Wallet className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Connect Wallet</span>
@@ -276,7 +276,7 @@ export function AppShell({
             <button
               type="button"
               onClick={toggleTheme}
-              className="h-9 w-9 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--surface)] hover:bg-[var(--surface-inset)] inline-flex items-center justify-center cursor-pointer transition-colors"
+              className="h-9 w-9 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface)] hover:bg-[var(--surface-inset)] inline-flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Toggle Light/Dark theme"
             >
               {theme === 'dark' ? (
@@ -303,7 +303,9 @@ export function AppShell({
               {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
             </div>
 
-            {children}
+            <div key={pathname} className="panel-in">
+              {children}
+            </div>
           </div>
         </main>
       </div>
